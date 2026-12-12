@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أنيس: مواقيت الصلاة والقرآن</title>
+<meta name="description" content="أنيس: مواقيت الصلاة والأذان، والقرآن الكريم كاملاً بالتلاوة، والقبلة، والأذكار. مجاني، بلا حساب ولا إعلانات.">
+<meta property="og:title" content="أنيس: مواقيت الصلاة والقرآن">
+<meta property="og:description" content="مواقيت الصلاة، والقرآن الكريم كاملاً بالتلاوة، والقبلة، والأذكار. مجاني، بلا حساب ولا إعلانات.">
+<meta property="og:image" content="https://abdulrahman-bahaa.github.io/anees-privacy-policy/app/icon.png">
+<meta name="theme-color" content="#072C33">
+<link rel="icon" href="icon.png">
+<style>
+  :root { --bg: #072C33; --card: #0B3A42; --line: #1A4B58; --text: #F4EFE6; --muted: #93A9BF; --copper: #EFA779; --btn: #C95E20; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, "Geeza Pro", Roboto, Arial, sans-serif;
+    line-height: 1.7; display: flex; flex-direction: column; align-items: center;
+  }
+  main { width: 100%; max-width: 520px; padding: 32px 22px 24px; text-align: center; }
+  .lang { position: absolute; top: 14px; inset-inline-end: 16px; background: none; border: 1px solid var(--line);
+    color: var(--muted); border-radius: 999px; padding: 4px 14px; font: inherit; font-size: 14px; cursor: pointer; }
+  img.icon { width: 112px; height: 112px; border-radius: 26px; margin-top: 24px; }
+  h1 { font-size: 40px; margin: 12px 0 0; }
+  .tag { color: var(--copper); font-size: 19px; margin: 2px 0 20px; }
+  ul { list-style: none; padding: 0; margin: 0 0 22px; background: var(--card); border-radius: 18px; text-align: start; }
+  li { padding: 12px 18px; border-bottom: 1px solid var(--line); }
+  li:last-child { border-bottom: 0; }
+  .lead { font-weight: 600; font-size: 18px; margin: 0 0 18px; }
+  .stores { display: flex; flex-direction: column; gap: 12px; }
+  .store { display: block; padding: 14px; border-radius: 14px; text-decoration: none; font-weight: 600; font-size: 17px;
+    background: var(--card); color: var(--text); border: 1px solid var(--line); }
+  .store.primary { background: var(--btn); border-color: var(--btn); color: #fff; order: -1; }
+  .store.soon { opacity: .55; pointer-events: none; }
+  footer { color: var(--muted); font-size: 14px; padding: 8px 22px 28px; text-align: center; }
+  footer a { color: var(--muted); }
+  [data-en] { display: none; }
+  html[lang="en"] [data-ar] { display: none; }
+  html[lang="en"] [data-en] { display: revert; }
+</style>
+</head>
+<body>
+<button class="lang" id="lang" type="button">English</button>
+<main>
+  <img class="icon" src="icon.png" alt="">
+  <h1><span data-ar>أنيس</span><span data-en>Anees</span></h1>
+  <p class="tag"><span data-ar>رفيقك الإسلامي اليومي</span><span data-en>Your daily Islamic companion</span></p>
+
+  <ul>
+    <li><span data-ar>مواقيت الصلاة والأذان، والوقت المتبقي على الصلاة القادمة في ودجات شاشة القفل</span><span data-en>Prayer times and adhan, with the time left to the next prayer on your Lock Screen</span></li>
+    <li><span data-ar>القرآن الكريم كاملاً بصوت ١٢ قارئاً، مع تحميل التلاوة للاستماع دون إنترنت</span><span data-en>The full Quran with 12 reciters, downloadable to listen offline</span></li>
+    <li><span data-ar>هدف يومي للقراءة، وإشارات مرجعية وملاحظات على الآيات</span><span data-en>A daily reading goal, bookmarks and verse notes</span></li>
+    <li><span data-ar>أذكار الصباح والمساء بعدّاد، ومتابعة الصلوات، والقبلة</span><span data-en>Morning and evening azkar with a counter, a prayer tracker and Qibla</span></li>
+  </ul>
+
+  <p class="lead"><span data-ar>مجاني، بلا حساب ولا إعلانات</span><span data-en>Free. No account, no ads.</span></p>
+
+  <div class="stores">
+    <a class="store" id="ios" href="#"><span data-ar>حمّله من App Store</span><span data-en>Download on the App Store</span></a>
+    <a class="store" id="android" href="#"><span data-ar>حمّله من Google Play</span><span data-en>Get it on Google Play</span></a>
+  </div>
+</main>
+<footer>
+  <a href="../"><span data-ar>سياسة الخصوصية</span><span data-en>Privacy policy</span></a>
+</footer>
+<script>
+  // Fill these in once the app is live. App Store: the numeric id from App Store Connect
+  // (App Information, Apple ID) and the provider token (pt) from its campaign link generator.
+  // While APP_STORE_ID is empty, the App Store button is shown greyed out.
+  var CONFIG = {
+    APP_STORE_ID: "",
+    APP_STORE_PROVIDER_TOKEN: "",
+    PLAY_PACKAGE: "com.anees.app"
+  };
+
+  // ?c=wa, ?c=mosque, ?c=creator-name ... becomes the App Store campaign (ct) and the Play
+  // utm_source, so installs per channel show in App Store Connect and Play Console.
+  // Nothing is stored or sent anywhere by this page.
+  var params = new URLSearchParams(location.search);
+  var channel = (params.get("c") || "direct").replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 40) || "direct";
+
+  var ios = document.getElementById("ios");
+  if (CONFIG.APP_STORE_ID) {
+    var q = "?mt=8&ct=" + encodeURIComponent(channel);
+    if (CONFIG.APP_STORE_PROVIDER_TOKEN) q += "&pt=" + encodeURIComponent(CONFIG.APP_STORE_PROVIDER_TOKEN);
+    ios.href = "https://apps.apple.com/app/id" + CONFIG.APP_STORE_ID + q;
+  } else {
+    ios.classList.add("soon");
+  }
+  var referrer = "utm_source=" + channel + "&utm_medium=landing&utm_campaign=ramadan-2027";
+  document.getElementById("android").href = "https://play.google.com/store/apps/details?id=" +
+    CONFIG.PLAY_PACKAGE + "&referrer=" + encodeURIComponent(referrer);
+
+  // Put the visitor's own store first; both stay visible.
+  var ua = navigator.userAgent;
+  var isApple = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && "ontouchend" in document);
+  var mine = isApple ? ios : (/Android/.test(ua) ? document.getElementById("android") : null);
+  if (mine) mine.classList.add("primary");
+
+  // Arabic first; ?lang=en or the button switches to English.
+  var html = document.documentElement, btn = document.getElementById("lang");
+  function setLang(l) {
+    html.lang = l; html.dir = l === "ar" ? "rtl" : "ltr";
+    btn.textContent = l === "ar" ? "English" : "العربية";
+    document.title = l === "ar" ? "أنيس: مواقيت الصلاة والقرآن" : "Anees: Prayer Times & Quran";
+  }
+  btn.addEventListener("click", function () { setLang(html.lang === "ar" ? "en" : "ar"); });
+  if (params.get("lang") === "en") setLang("en");
+</script>
+</body>
+</html>
