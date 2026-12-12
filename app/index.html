@@ -9,69 +9,175 @@
 <meta property="og:description" content="مواقيت الصلاة، والقرآن الكريم كاملاً بالتلاوة، والقبلة، والأذكار. مجاني، بلا حساب ولا إعلانات.">
 <meta property="og:image" content="https://abdulrahman-bahaa.github.io/anees-privacy-policy/app/icon.png">
 <meta name="theme-color" content="#072C33">
+<meta name="apple-itunes-app" content="app-id=6774663466">
 <link rel="icon" href="icon.png">
+<link rel="preload" href="fonts/amiri-bold.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-  :root { --bg: #072C33; --card: #0B3A42; --line: #1A4B58; --text: #F4EFE6; --muted: #93A9BF; --copper: #EFA779; --btn: #C95E20; }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0; min-height: 100vh; background: var(--bg); color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, "Geeza Pro", Roboto, Arial, sans-serif;
-    line-height: 1.7; display: flex; flex-direction: column; align-items: center;
+  @font-face { font-family: "Amiri"; src: url("fonts/amiri-bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+  @font-face { font-family: "Fraunces"; src: url("fonts/fraunces-semibold.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+
+  :root {
+    --night: #072C33;      /* the app's dark surface */
+    --night-2: #0B3A42;
+    --rule: #1A4B58;
+    --page: #F4EFE6;       /* parchment, the reader's page */
+    --ink: #17282D;
+    --ink-soft: #52646B;
+    --copper: #C95E20;
+    --copper-soft: #EFA779;
+    --display: "Amiri", "Geeza Pro", "Times New Roman", serif;
+    --body: -apple-system, BlinkMacSystemFont, "SF Arabic", "Geeza Pro", "Segoe UI", Tahoma, Roboto, Arial, sans-serif;
   }
-  main { width: 100%; max-width: 520px; padding: 32px 22px 24px; text-align: center; }
-  .lang { position: absolute; top: 14px; inset-inline-end: 16px; background: none; border: 1px solid var(--line);
-    color: var(--muted); border-radius: 999px; padding: 4px 14px; font: inherit; font-size: 14px; cursor: pointer; }
-  img.icon { width: 112px; height: 112px; border-radius: 26px; margin-top: 24px; }
-  h1 { font-size: 40px; margin: 12px 0 0; }
-  .tag { color: var(--copper); font-size: 19px; margin: 2px 0 20px; }
-  ul { list-style: none; padding: 0; margin: 0 0 22px; background: var(--card); border-radius: 18px; text-align: start; }
-  li { padding: 12px 18px; border-bottom: 1px solid var(--line); }
-  li:last-child { border-bottom: 0; }
-  .lead { font-weight: 600; font-size: 18px; margin: 0 0 18px; }
-  .stores { display: flex; flex-direction: column; gap: 12px; }
-  .store { display: block; padding: 14px; border-radius: 14px; text-decoration: none; font-weight: 600; font-size: 17px;
-    background: var(--card); color: var(--text); border: 1px solid var(--line); }
-  .store.primary { background: var(--btn); border-color: var(--btn); color: #fff; order: -1; }
-  .store.soon { opacity: .55; pointer-events: none; }
-  footer { color: var(--muted); font-size: 14px; padding: 8px 22px 28px; text-align: center; }
-  footer a { color: var(--muted); }
+  html[lang="en"] { --display: "Fraunces", Georgia, serif; }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--page); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.75; }
+  html[lang="en"] body { line-height: 1.6; }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--copper-soft); outline-offset: 3px; border-radius: 6px; }
+
   [data-en] { display: none; }
   html[lang="en"] [data-ar] { display: none; }
   html[lang="en"] [data-en] { display: revert; }
+
+  /* Hero: the night sky after Isha, the name large, the phone rising into the page below. */
+  .hero { background: var(--night); color: var(--page); padding: 18px 22px 1px; text-align: center; position: relative; }
+  .bar { display: flex; justify-content: space-between; align-items: center; max-width: 1040px; margin: 0 auto; }
+  .bar img { width: 36px; height: 36px; border-radius: 9px; }
+  .lang { background: none; border: 1px solid var(--rule); color: var(--page); border-radius: 999px;
+    padding: 5px 16px; font: inherit; font-size: 15px; cursor: pointer; }
+  .lang:hover { border-color: var(--copper-soft); }
+
+  h1 { font-family: var(--display); font-weight: 700; color: var(--page); margin: 28px 0 0;
+    font-size: clamp(104px, 30vw, 188px); line-height: 1.2; }
+  html[lang="en"] h1 { font-weight: 600; letter-spacing: -0.03em; font-size: clamp(76px, 22vw, 150px); margin-top: 36px; }
+  .tag { color: var(--copper-soft); font-size: clamp(19px, 4.6vw, 23px); margin: 14px auto 28px; max-width: 26em; }
+
+  .stores { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+  .store { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; min-width: 210px;
+    padding: 11px 24px; border-radius: 14px; text-decoration: none; line-height: 1.3;
+    background: transparent; color: var(--page); border: 1px solid var(--rule); }
+  .store small { font-size: 13px; opacity: .75; }
+  .store b { font-size: 19px; font-weight: 600; }
+  .store:hover { border-color: var(--copper-soft); }
+  .store.primary { background: var(--copper); border-color: var(--copper); color: #fff; order: -1; }
+  .store.primary:hover { background: #B3511A; }
+  .store.soon { opacity: .5; cursor: default; }
+  .store.soon:hover { border-color: var(--rule); }
+  .free { color: #93A9BF; font-size: 15px; margin: 16px 0 0; }
+
+  .phone { width: min(290px, 74vw); margin: 44px auto -150px; border-radius: 46px; padding: 9px;
+    background: #10252A; box-shadow: 0 40px 70px -30px rgba(7, 44, 51, .55), inset 0 0 0 1px #2A4A52; position: relative; z-index: 1; }
+  .phone img { border-radius: 38px; aspect-ratio: 1320 / 2868; width: 100%; height: auto; }
+
+  /* The page: what the app does, shown as the app shows it. */
+  .tour { padding: 190px 22px 24px; max-width: 1080px; margin: 0 auto; }
+  h2 { font-family: var(--display); font-weight: 700; font-size: clamp(30px, 6vw, 42px); line-height: 1.3;
+    margin: 0 0 8px; text-align: center; }
+  html[lang="en"] h2 { font-weight: 600; letter-spacing: -0.01em; }
+  .intro { color: var(--ink-soft); text-align: center; margin: 0 auto 36px; max-width: 32em; }
+
+  .shots { list-style: none; margin: 0 -22px; padding: 6px 22px 18px; display: grid; grid-auto-flow: column;
+    grid-auto-columns: minmax(220px, 1fr); gap: 22px; overflow-x: auto; scroll-snap-type: x mandatory;
+    scroll-padding-inline: 22px; }
+  .shots li { scroll-snap-align: start; }
+  .shots img { width: 100%; height: auto; aspect-ratio: 1320 / 2868; border-radius: 26px;
+    box-shadow: 0 0 0 1px rgba(23, 40, 45, .08), 0 18px 34px -22px rgba(7, 44, 51, .45); }
+  h3 { font-family: var(--display); font-weight: 700; font-size: 23px; line-height: 1.35; margin: 18px 0 4px; }
+  html[lang="en"] h3 { font-weight: 600; font-size: 21px; }
+  .shots p { margin: 0; color: var(--ink-soft); font-size: 16px; max-width: 30ch; }
+
+  .promise { max-width: 34em; margin: 40px auto 0; padding: 0 22px; text-align: center; font-size: 19px; }
+  .promise strong { color: var(--copper); font-weight: 600; }
+
+  .again { text-align: center; padding: 40px 22px 8px; }
+  .again .store { color: var(--ink); border-color: #D8CFC0; }
+  .again .store.primary { color: #fff; border-color: var(--copper); }
+  .again .store.soon:hover { border-color: #D8CFC0; }
+
+  footer { color: var(--ink-soft); font-size: 14px; padding: 28px 22px 40px; text-align: center; }
+  footer a { color: var(--ink-soft); }
+
+  @media (min-width: 860px) {
+    .shots { margin: 0; padding: 6px 0 18px; overflow: visible; grid-auto-flow: row; grid-template-columns: repeat(4, 1fr); }
+  }
 </style>
 </head>
 <body>
-<button class="lang" id="lang" type="button">English</button>
-<main>
-  <img class="icon" src="icon.png" alt="">
+<section class="hero">
+  <div class="bar">
+    <img src="icon.png" alt="">
+    <button class="lang" id="lang" type="button" lang="en">English</button>
+  </div>
+
   <h1><span data-ar>أنيس</span><span data-en>Anees</span></h1>
-  <p class="tag"><span data-ar>رفيقك الإسلامي اليومي</span><span data-en>Your daily Islamic companion</span></p>
-
-  <ul>
-    <li><span data-ar>مواقيت الصلاة والأذان، والوقت المتبقي على الصلاة القادمة في ودجات الشاشة الرئيسية وشاشة القفل</span><span data-en>Prayer times and adhan, with the time left to the next prayer in Home and Lock Screen widgets</span></li>
-    <li><span data-ar>القرآن الكريم كاملاً بصوت ١٢ قارئاً، مع تحميل التلاوة للاستماع دون إنترنت</span><span data-en>The full Quran with 12 reciters, downloadable to listen offline</span></li>
-    <li><span data-ar>هدف يومي للقراءة، وإشارات مرجعية وملاحظات على الآيات</span><span data-en>A daily reading goal, bookmarks and verse notes</span></li>
-    <li><span data-ar>أذكار الصباح والمساء بعدّاد، ومتابعة الصلوات، والقبلة</span><span data-en>Morning and evening azkar with a counter, a prayer tracker and Qibla</span></li>
-  </ul>
-
-  <p class="lead"><span data-ar>مجاني، بلا حساب ولا إعلانات</span><span data-en>Free. No account, no ads.</span></p>
+  <p class="tag"><span data-ar>رفيقك اليومي في الصلاة والقرآن والأذكار</span><span data-en>Your daily companion for prayer, Quran and azkar</span></p>
 
   <div class="stores">
-    <a class="store" id="ios" href="#"><span data-ar>حمّله من App Store</span><span data-en>Download on the App Store</span></a>
-    <a class="store" id="android" href="#"><span data-ar>حمّله من Google Play</span><span data-en>Get it on Google Play</span></a>
+    <a class="store ios" href="#"><small data-ar>حمّله من</small><small data-en>Download on the</small><b>App Store</b></a>
+    <a class="store android" href="#"><small data-ar>قريباً على</small><small data-en>Coming soon to</small><b>Google Play</b></a>
   </div>
+  <p class="free"><span data-ar>مجاني، بلا حساب ولا إعلانات</span><span data-en>Free. No account, no ads.</span></p>
+
+  <div class="phone"><img class="shot" data-shot="home" src="shots/ar_home.webp" width="640" height="1391"
+    alt="" ></div>
+</section>
+
+<main class="tour">
+  <h2><span data-ar>كل ما تحتاجه في يومك</span><span data-en>Everything your day needs</span></h2>
+  <p class="intro"><span data-ar>من أذان الفجر إلى أذكار النوم، في تطبيق واحد هادئ.</span><span data-en>From the Fajr adhan to the azkar before sleep, in one calm app.</span></p>
+
+  <ul class="shots">
+    <li>
+      <img class="shot" data-shot="prayer_home" src="shots/ar_prayer_home.webp" width="640" height="1391" alt="">
+      <h3><span data-ar>مواقيت الصلاة والأذان</span><span data-en>Prayer times and adhan</span></h3>
+      <p><span data-ar>تُحسب على جهازك، والوقت المتبقي للصلاة القادمة في ودجات الشاشة الرئيسية وشاشة القفل.</span><span data-en>Worked out on your phone, with the time to the next prayer in Home and Lock Screen widgets.</span></p>
+    </li>
+    <li>
+      <img class="shot" data-shot="quran_home" src="shots/ar_quran_home.webp" width="640" height="1391" alt="">
+      <h3><span data-ar>القرآن الكريم كاملاً</span><span data-en>The full Quran</span></h3>
+      <p><span data-ar>بصوت ١٢ قارئاً مع تحميل التلاوة للاستماع دون إنترنت، وهدف يومي وإشارات وملاحظات.</span><span data-en>12 reciters you can download to listen offline, a daily goal, bookmarks and notes.</span></p>
+    </li>
+    <li>
+      <img class="shot" data-shot="azkar" src="shots/ar_azkar.webp" width="640" height="1391" alt="">
+      <h3><span data-ar>الأذكار</span><span data-en>Azkar</span></h3>
+      <p><span data-ar>أذكار الصباح والمساء والنوم وبعد الصلاة، بعدّاد لكل ذكر.</span><span data-en>Morning, evening, sleep and after-prayer azkar, with a counter for each.</span></p>
+    </li>
+    <li>
+      <img class="shot" data-shot="qibla" src="shots/ar_qibla.webp" width="640" height="1391" alt="">
+      <h3><span data-ar>القبلة ومتابعة الصلوات</span><span data-en>Qibla and a prayer tracker</span></h3>
+      <p><span data-ar>بوصلة للقبلة، وسجل بسيط لصلواتك كل يوم.</span><span data-en>A Qibla compass and a simple record of your prayers each day.</span></p>
+    </li>
+  </ul>
 </main>
+
+<p class="promise"><span data-ar><strong>مجاني بالكامل.</strong> لا حساب ولا إعلانات، وبياناتك تبقى على جهازك.</span><span data-en><strong>Completely free.</strong> No account, no ads, and your data stays on your phone.</span></p>
+
+<div class="again">
+  <div class="stores">
+    <a class="store ios" href="#"><small data-ar>حمّله من</small><small data-en>Download on the</small><b>App Store</b></a>
+    <a class="store android" href="#"><small data-ar>قريباً على</small><small data-en>Coming soon to</small><b>Google Play</b></a>
+  </div>
+</div>
+
 <footer>
   <a href="../"><span data-ar>سياسة الخصوصية</span><span data-en>Privacy policy</span></a>
+  &nbsp;&nbsp;
+  <a href="mailto:pied-briers0u@icloud.com"><span data-ar>راسلنا</span><span data-en>Contact us</span></a>
 </footer>
+
 <script>
-  // Fill these in once the app is live. App Store: the numeric id from App Store Connect
-  // (App Information, Apple ID) and the provider token (pt) from its campaign link generator.
-  // While APP_STORE_ID is empty, the App Store button is shown greyed out.
+  // App Store: the numeric Apple ID from App Store Connect (App Information, Apple ID) and,
+  // optionally, the provider token (pt) from its campaign link generator.
+  // Play: set PLAY_LIVE to true once the app is public on Google Play; until then the
+  // Play buttons say "Coming soon" and link nowhere.
   var CONFIG = {
-    APP_STORE_ID: "",
+    APP_STORE_ID: "6774663466",
     APP_STORE_PROVIDER_TOKEN: "",
-    PLAY_PACKAGE: "com.anees.app"
+    PLAY_PACKAGE: "com.anees.app",
+    PLAY_LIVE: false
   };
 
   // ?c=wa, ?c=mosque, ?c=creator-name ... becomes the App Store campaign (ct) and the Play
@@ -80,30 +186,37 @@
   var params = new URLSearchParams(location.search);
   var channel = (params.get("c") || "direct").replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 40) || "direct";
 
-  var ios = document.getElementById("ios");
-  if (CONFIG.APP_STORE_ID) {
-    var q = "?mt=8&ct=" + encodeURIComponent(channel);
-    if (CONFIG.APP_STORE_PROVIDER_TOKEN) q += "&pt=" + encodeURIComponent(CONFIG.APP_STORE_PROVIDER_TOKEN);
-    ios.href = "https://apps.apple.com/app/id" + CONFIG.APP_STORE_ID + q;
-  } else {
-    ios.classList.add("soon");
-  }
+  var q = "?mt=8&ct=" + encodeURIComponent(channel);
+  if (CONFIG.APP_STORE_PROVIDER_TOKEN) q += "&pt=" + encodeURIComponent(CONFIG.APP_STORE_PROVIDER_TOKEN);
+  var iosHref = "https://apps.apple.com/app/id" + CONFIG.APP_STORE_ID + q;
   var referrer = "utm_source=" + channel + "&utm_medium=landing&utm_campaign=ramadan-2027";
-  document.getElementById("android").href = "https://play.google.com/store/apps/details?id=" +
-    CONFIG.PLAY_PACKAGE + "&referrer=" + encodeURIComponent(referrer);
+  var playHref = "https://play.google.com/store/apps/details?id=" + CONFIG.PLAY_PACKAGE +
+    "&referrer=" + encodeURIComponent(referrer);
+
+  document.querySelectorAll(".store.ios").forEach(function (a) { a.href = iosHref; });
+  document.querySelectorAll(".store.android").forEach(function (a) {
+    if (CONFIG.PLAY_LIVE) {
+      a.href = playHref;
+      a.querySelectorAll("small").forEach(function (s) { s.textContent = s.hasAttribute("data-ar") ? "احصل عليه من" : "Get it on"; });
+    } else {
+      a.removeAttribute("href"); a.classList.add("soon"); a.setAttribute("aria-disabled", "true");
+    }
+  });
 
   // Put the visitor's own store first; both stay visible.
   var ua = navigator.userAgent;
   var isApple = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && "ontouchend" in document);
-  var mine = isApple ? ios : (/Android/.test(ua) ? document.getElementById("android") : null);
-  if (mine) mine.classList.add("primary");
+  var mine = CONFIG.PLAY_LIVE && !isApple && /Android/.test(ua) ? ".store.android" : ".store.ios";
+  document.querySelectorAll(mine).forEach(function (a) { a.classList.add("primary"); });
 
-  // Arabic first; ?lang=en or the button switches to English.
+  // Arabic first; ?lang=en or the button switches to English, screenshots included.
   var html = document.documentElement, btn = document.getElementById("lang");
   function setLang(l) {
     html.lang = l; html.dir = l === "ar" ? "rtl" : "ltr";
     btn.textContent = l === "ar" ? "English" : "العربية";
+    btn.lang = l === "ar" ? "en" : "ar";
     document.title = l === "ar" ? "أنيس: مواقيت الصلاة والقرآن" : "Anees: Prayer Times & Quran";
+    document.querySelectorAll("img.shot").forEach(function (img) { img.src = "shots/" + l + "_" + img.dataset.shot + ".webp"; });
   }
   btn.addEventListener("click", function () { setLang(html.lang === "ar" ? "en" : "ar"); });
   if (params.get("lang") === "en") setLang("en");
