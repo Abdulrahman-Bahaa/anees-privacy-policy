@@ -128,6 +128,33 @@
   .themes figcaption { text-align: center; margin-top: 10px; font-weight: 700; color: var(--ink900); }
   .themes figcaption small { display: block; font-weight: 500; color: var(--text2); font-size: 13px; }
   .themes .def { display: inline-block; font-size: 11px; font-weight: 700; color: #fff; background: var(--copper); border-radius: 999px; padding: 0 8px; margin-inline-start: 6px; vertical-align: 2px; }
+  .wgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; margin-top: 8px; }
+  .wgrid img { width: 100%; filter: drop-shadow(0 12px 24px rgba(7,44,51,.16)); }
+  .wgrid .w-large, .wgrid .w-med { grid-column: 1 / -1; }
+  .wrow { display: grid; grid-template-columns: 1fr; gap: 18px; margin-top: 40px; }
+  .wrow h3 { margin: 0 0 6px; font-size: 19px; color: var(--ink900); }
+  .wrow p { margin: 0 0 16px; color: var(--text2); }
+  .lockcard, .stylecard { background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: 22px; }
+  .lockscreen { margin-top: 14px; border-radius: 22px; padding: 22px 18px 24px; text-align: center; color: #fff;
+    background: radial-gradient(90% 70% at 50% 0%, #2B5F72 0%, transparent 70%), linear-gradient(170deg, #0B3A42, #072C33 70%); }
+  .lockscreen img { display: inline-block !important; }
+  html[lang="en"] .lockscreen img[data-ar], html[lang="ar"] .lockscreen img[data-en] { display: none !important; }
+  .lockscreen .l-inline { height: 22px; width: auto; }
+  .l-clock { display: block; font-size: 68px; line-height: 1; font-weight: 700; letter-spacing: -1px; margin: 2px 0 14px; direction: ltr; }
+  .l-row { display: flex; justify-content: center; align-items: center; gap: 14px; }
+  .l-ring, .l-rect, .l-hijri { height: 76px; width: auto; }
+  .l-hijri { margin-top: 12px; }
+  .wstyles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .wstyles figure { margin: 0; }
+  .wstyles img { width: 100%; filter: drop-shadow(0 10px 20px rgba(7,44,51,.18)); }
+  .wstyles figcaption { text-align: center; font-size: 14px; font-weight: 600; color: var(--text2); margin-top: 6px; }
+  .dark-screens figcaption { color: #fff !important; }
+  @media (min-width: 940px) { .screens.dark-screens figure { width: 270px; } .screens.dark-screens { gap: 34px; } }
+  .dark-screens img { border-color: #000; box-shadow: 0 20px 44px rgba(0,0,0,.4); }
+  .inline-ticks { display: flex; flex-wrap: wrap; gap: 6px 28px; justify-content: center; margin-top: 18px; }
+  .dark .ticks li { color: rgba(255,255,255,.8); }
+  .solo { display: flex; justify-content: center; }
+  .solo img { width: min(280px, 70vw); aspect-ratio: 640 / 1391; object-fit: cover; border-radius: 30px; border: 6px solid #0a0f10; box-shadow: 0 20px 44px rgba(7,44,51,.25); }
   .split { display: grid; grid-template-columns: 1fr; gap: 40px; align-items: center; }
   .widgets { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
   .widgets .wide { grid-column: 1 / -1; }
@@ -188,6 +215,11 @@
     .features { grid-template-columns: repeat(3, 1fr); }
     .themes { grid-template-columns: repeat(4, 1fr); gap: 26px; }
     .split { grid-template-columns: 1fr 1fr; gap: 64px; }
+    .wrow { grid-template-columns: 1fr 1fr; }
+    .wgrid { grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .wgrid .w-large { grid-column: 1 / 3; grid-row: 1 / 3; }
+    .wgrid .w-med { grid-column: 3 / 5; grid-row: 2; }
+    .wstyles { grid-template-columns: repeat(4, 1fr); }
     .split.flip > :first-child { order: 2; }
     .strip { justify-content: center; overflow: visible; margin: 0; padding: 6px 0 18px; }
     .strip img { width: 160px; }
@@ -303,25 +335,81 @@
     </div>
   </section>
 
-  <section style="padding-top: 20px">
-    <div class="wrap split">
+  <section class="dark">
+    <div class="wrap">
+      <div class="eyebrow"><span data-ar>القرآن الكريم</span><span data-en>The Quran</span></div>
+      <h2><span data-ar>اقرأ واستمع في صفحة المصحف</span><span data-en>Read and listen on the mushaf page</span></h2>
+      <p class="lead"><span data-ar>تُظلَّل الآية مع التلاوة، وتنتقل الصفحة وحدها. وظلّل آياتك واكتب ملاحظاتك عليها.</span><span data-en>The verse lights up as it is recited and the page turns on its own. Highlight verses and write your notes on them.</span></p>
+      <div class="screens dark-screens">
+        <figure><img data-ar src="shots/reader_player_ar.webp" alt="المصحف مع التلاوة" loading="lazy"><img data-en src="shots/reader_player_en.webp" alt="The mushaf with recitation" loading="lazy"><figcaption><span data-ar>التلاوة مع تظليل الآية</span><span data-en>Recitation, verse by verse</span></figcaption></figure>
+        <figure><img data-ar src="shots/reader_tools_ar.webp" alt="تظليل الآيات" loading="lazy"><img data-en src="shots/reader_tools_en.webp" alt="Highlighted verses" loading="lazy"><figcaption><span data-ar>تظليل بأربعة ألوان</span><span data-en>Highlights in four colours</span></figcaption></figure>
+        <figure><img data-ar src="shots/reader_note_ar.webp" alt="ملاحظة على آية" loading="lazy"><img data-en src="shots/reader_note_en.webp" alt="A note on a verse" loading="lazy"><figcaption><span data-ar>ملاحظاتك على الآيات</span><span data-en>Your notes on verses</span></figcaption></figure>
+      </div>
+      <ul class="ticks inline-ticks">
+        <li><span data-ar>١٢ قارئاً، وتحميل التلاوة للاستماع دون إنترنت</span><span data-en>12 reciters, downloadable to listen offline</span></li>
+        <li><span data-ar>كرّر آية أو سورة، أو شغّل جزءاً كاملاً</span><span data-en>Repeat a verse or surah, or play a whole juz’</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split flip">
       <div>
-        <div class="eyebrow"><span data-ar>الودجات</span><span data-en>Widgets</span></div>
-        <h2><span data-ar>الصلاة القادمة على شاشتك</span><span data-en>The next prayer on your screen</span></h2>
-        <p class="lead"><span data-ar>دون أن تفتح التطبيق: الوقت المتبقي، وآية اليوم، وأذكارك.</span><span data-en>Without opening the app: the time left, the verse of the day and your azkar.</span></p>
+        <div class="eyebrow"><span data-ar>متابعة الصلوات</span><span data-en>Prayer tracker</span></div>
+        <h2><span data-ar>حافظ على صلواتك يوماً بيوم</span><span data-en>Keep your prayers, day by day</span></h2>
+        <p class="lead"><span data-ar>سجّل كل صلاة بعد أدائها، وانظر إلى شهرك وسلسلة أيامك في نظرة واحدة.</span><span data-en>Log each prayer once you've prayed it, and see your month and your streak at a glance.</span></p>
         <ul class="ticks">
-          <li><span data-ar>ودجات للشاشة الرئيسية بأحجام وأنماط عدة، تتبع ألوان التطبيق</span><span data-en>Home Screen widgets in several sizes and styles that follow the app's colours</span></li>
-          <li><span data-ar>الصلاة القادمة والوقت المتبقي على شاشة القفل في iPhone</span><span data-en>The next prayer and the time left on the iPhone Lock Screen</span></li>
-          <li><span data-ar>وعلى Apple Watch أيضاً</span><span data-en>And on Apple Watch too</span></li>
+          <li><span data-ar>في وقتها، أو في جماعة، أو متأخرة، أو قضاء</span><span data-en>On time, in congregation, late or made up</span></li>
+          <li><span data-ar>تذكير لطيف، وزر «صلّيت» في الإشعار نفسه</span><span data-en>A gentle reminder, with a “Prayed” button right in the notification</span></li>
         </ul>
       </div>
-      <div class="widgets">
-        <img class="wide" data-ar src="img/widget-prayer-ar.webp" alt="ودجة مواقيت الصلاة" loading="lazy">
-        <img class="wide" data-en src="img/widget-prayer-en.webp" alt="Prayer times widget" loading="lazy">
-        <img data-ar src="img/widget-verse-ar.webp" alt="ودجة آية اليوم" loading="lazy">
-        <img data-en src="img/widget-verse-en.webp" alt="Verse of the day widget" loading="lazy">
-        <img data-ar src="img/widget-azkar-ar.webp" alt="ودجة الأذكار" loading="lazy">
-        <img data-en src="img/widget-azkar-en.webp" alt="Azkar widget" loading="lazy">
+      <div class="solo"><img data-ar src="shots/tracker_ar.webp" alt="متابعة الصلوات" loading="lazy"><img data-en src="shots/tracker_en.webp" alt="Prayer tracker" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section style="padding-top: 20px">
+    <div class="wrap">
+      <div>
+        <div>
+          <div class="eyebrow"><span data-ar>الودجات</span><span data-en>Widgets</span></div>
+          <h2><span data-ar>الصلاة القادمة على شاشتك</span><span data-en>The next prayer on your screen</span></h2>
+          <p class="lead"><span data-ar>دون أن تفتح التطبيق: الوقت المتبقي، وآية اليوم، وأذكارك.</span><span data-en>Without opening the app: the time left, the verse of the day and your azkar.</span></p>
+          <ul class="ticks">
+            <li><span data-ar>مواقيت الصلاة وآية اليوم والأذكار، بأحجام صغيرة ومتوسطة وكبيرة</span><span data-en>Prayer times, verse of the day and azkar, in small, medium and large</span></li>
+            <li><span data-ar>الصلاة القادمة والتاريخ الهجري على شاشة القفل في iPhone</span><span data-en>The next prayer and the Hijri date on the iPhone Lock Screen</span></li>
+            <li><span data-ar>وعلى Apple Watch أيضاً</span><span data-en>And on Apple Watch too</span></li>
+          </ul>
+        </div>
+        <div class="wgrid">
+          <img data-ar class="w-large" src="img/w-prayer-large-ar.webp" alt="" loading="lazy"><img data-en class="w-large" src="img/w-prayer-large-en.webp" alt="" loading="lazy">
+          <img data-ar src="img/widget-verse-ar.webp" alt="" loading="lazy"><img data-en src="img/widget-verse-en.webp" alt="" loading="lazy">
+          <img data-ar src="img/widget-azkar-ar.webp" alt="" loading="lazy"><img data-en src="img/widget-azkar-en.webp" alt="" loading="lazy">
+          <img data-ar class="w-med" src="img/widget-prayer-ar.webp" alt="" loading="lazy"><img data-en class="w-med" src="img/widget-prayer-en.webp" alt="" loading="lazy">
+        </div>
+      </div>
+      <div class="wrow">
+        <div class="lockcard">
+          <h3><span data-ar>على شاشة القفل</span><span data-en>On the Lock Screen</span></h3>
+          <div class="lockscreen">
+            <img data-ar class="l-inline" src="img/lock-inline-ar.png" alt="" loading="lazy"><img data-en class="l-inline" src="img/lock-inline-en.png" alt="" loading="lazy">
+            <b class="l-clock">9:41</b>
+            <div class="l-row">
+              <img data-ar class="l-ring" src="img/lock-ring-ar.png" alt="" loading="lazy"><img data-en class="l-ring" src="img/lock-ring-en.png" alt="" loading="lazy">
+              <img data-ar class="l-rect" src="img/lock-rect-ar.png" alt="" loading="lazy"><img data-en class="l-rect" src="img/lock-rect-en.png" alt="" loading="lazy">
+            </div>
+            <img data-ar class="l-hijri" src="img/lock-hijri-ar.png" alt="" loading="lazy"><img data-en class="l-hijri" src="img/lock-hijri-en.png" alt="" loading="lazy">
+          </div>
+        </div>
+        <div class="stylecard">
+          <h3><span data-ar>تتبع مظهر التطبيق</span><span data-en>They match your app theme</span></h3>
+          <p><span data-ar>على iPhone، غيّر المظهر فتتغير الودجات معه.</span><span data-en>On iPhone, change the theme and the widgets change with it.</span></p>
+          <div class="wstyles">
+          <figure><img data-ar src="img/w-small-teal-ar.webp" alt="" loading="lazy"><img data-en src="img/w-small-teal-en.webp" alt="" loading="lazy"><figcaption><span data-ar>الحجر الفيروزي</span><span data-en>Teal Stone</span></figcaption></figure>
+          <figure><img data-ar src="img/w-small-ink-ar.webp" alt="" loading="lazy"><img data-en src="img/w-small-ink-en.webp" alt="" loading="lazy"><figcaption><span data-ar>الإردواز</span><span data-en>Slate</span></figcaption></figure>
+          <figure><img data-ar src="img/w-small-midnight-ar.webp" alt="" loading="lazy"><img data-en src="img/w-small-midnight-en.webp" alt="" loading="lazy"><figcaption><span data-ar>منتصف الليل</span><span data-en>Midnight</span></figcaption></figure>
+          <figure><img data-ar src="img/w-small-dark-ar.webp" alt="" loading="lazy"><img data-en src="img/w-small-dark-en.webp" alt="" loading="lazy"><figcaption><span data-ar>الأسود الحالك</span><span data-en>True Black</span></figcaption></figure>
+          </div>
+        </div>
       </div>
     </div>
   </section>
