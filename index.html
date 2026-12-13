@@ -74,6 +74,8 @@
     background: var(--surface); border: 1px solid var(--line); text-decoration: none; transition: background .15s ease, color .15s ease; }
   footer .social a:hover { background: var(--ink900); color: var(--copper-soft); }
   footer .social svg { width: 18px; height: 18px; }
+  footer a.mail { display: inline-flex; align-items: center; gap: 7px; }
+  footer a.mail svg { width: 17px; height: 17px; flex: none; color: var(--copper-text); }
   footer nav { padding: 0; gap: 18px; justify-content: flex-start; }
   footer a { color: inherit; }
 
@@ -282,7 +284,7 @@
     </div>
     <nav>
       <a href="app/" data-landing><span data-en>Get the app</span><span data-ar>حمّل التطبيق</span></a>
-      <a href="mailto:anees.muslim.app@gmail.com"><span data-en>Contact</span><span data-ar>تواصل معنا</span></a>
+      <a class="mail" href="mailto:anees.muslim.app@gmail.com" title="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg><span dir="ltr">anees.muslim.app@gmail.com</span></a>
     </nav>
   </div>
 </footer>
