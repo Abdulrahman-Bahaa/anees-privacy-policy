@@ -493,7 +493,7 @@
   <div class="wrap">
     <span><span data-ar>أنيس المسلم © ٢٠٢٦</span><span data-en>Anees © 2026</span></span>
     <nav>
-      <a href="../"><span data-ar>سياسة الخصوصية</span><span data-en>Privacy policy</span></a>
+      <a href="../?lang=ar" data-privacy><span data-ar>سياسة الخصوصية</span><span data-en>Privacy policy</span></a>
       <a href="mailto:anees.muslim.app@gmail.com"><span data-ar>تواصل معنا</span><span data-en>Contact</span></a>
     </nav>
   </div>
@@ -568,6 +568,8 @@
     btn.textContent = l === "ar" ? "English" : "العربية";
     btn.lang = l === "ar" ? "en" : "ar";
     document.title = titles[l];
+    // The privacy policy is English first and takes ?lang=ar.
+    document.querySelectorAll("[data-privacy]").forEach(function (a) { a.href = l === "ar" ? "../?lang=ar" : "../"; });
   }
   btn.addEventListener("click", function () { setLang(html.lang === "ar" ? "en" : "ar"); });
   if (params.get("lang") === "en") setLang("en");
