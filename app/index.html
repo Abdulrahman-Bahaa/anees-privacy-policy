@@ -118,15 +118,9 @@
   .wrow h3 { margin: 0 0 6px; font-size: 19px; color: var(--ink900); }
   .wrow p { margin: 0 0 16px; color: var(--text2); }
   .lockcard, .stylecard { background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: 22px; }
-  .lockscreen { margin-top: 14px; border-radius: 22px; padding: 22px 18px 24px; text-align: center; color: #fff;
-    background: radial-gradient(90% 70% at 50% 0%, #2B5F72 0%, transparent 70%), linear-gradient(170deg, #0B3A42, #072C33 70%); }
-  .lockscreen img { display: inline-block !important; }
-  html[lang="en"] .lockscreen img[data-ar], html[lang="ar"] .lockscreen img[data-en] { display: none !important; }
-  .lockscreen .l-inline { height: 22px; width: auto; }
-  .l-clock { display: block; font-size: 68px; line-height: 1; font-weight: 700; letter-spacing: -1px; margin: 2px 0 14px; direction: ltr; }
-  .l-row { display: flex; justify-content: center; align-items: center; gap: 14px; }
-  .l-ring, .l-rect, .l-hijri { height: 76px; width: auto; }
-  .l-hijri { margin-top: 12px; }
+  .lockshot { position: relative; display: flex; justify-content: center; margin-top: 14px; padding-bottom: 8px; }
+  .lockshot img.zoom { position: absolute; bottom: 64px; left: 50%; transform: translateX(-50%); width: min(380px, 84vw); aspect-ratio: auto; border: 0; border-radius: 16px; box-shadow: 0 18px 40px rgba(7,44,51,.35); }
+  .lockshot img { width: min(250px, 66vw); aspect-ratio: 1320 / 2868; border-radius: 34px; border: 6px solid #0a0f10; box-shadow: 0 18px 40px rgba(7,44,51,.25); }
   .wstyles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
   .wstyles figure { margin: 0; }
   .wstyles img { width: 100%; filter: drop-shadow(0 10px 20px rgba(7,44,51,.18)); }
@@ -239,7 +233,7 @@
   .cp .dock i.me { background: linear-gradient(145deg, #1A4B58, #072C33); box-shadow: inset 0 0 0 1px rgba(239,167,121,.6); }
   .cp .main { display: flex; flex-direction: column; min-width: 0; }
   html[lang="ar"] .cp .main { direction: rtl; }
-  .cp .list { flex: 1; padding: 6px 10px 0; overflow: hidden; }
+  .cp .list { flex: 1; min-height: 0; padding: 6px 10px 0; overflow: hidden; }
   .cp .sh { font-size: 10px; font-weight: 700; color: #fff; margin-top: 2px; }
   .cp .sh small { display: block; font-size: 8.5px; font-weight: 500; color: #8e8e93; }
   .cp .row { display: grid; grid-template-columns: 18px 1fr; column-gap: 8px; align-items: center; padding: 4px 0; border-bottom: 1px solid #1f1f22; }
@@ -252,6 +246,51 @@
   .cp .tabs span { display: flex; flex-direction: column; align-items: center; gap: 1px; }
   .cp .tabs svg { width: 13px; height: 13px; }
   .cp .tabs .on { color: #0a84ff; }
+
+  /* CarPlay: three screens (Prayer, Quran, Now Playing) that take turns, 4 s each. */
+  .cpx { width: 100%; max-width: 340px; }
+  .cpx .cp { position: relative; max-width: none; }
+  .cpx .cs { position: absolute; inset: 8px; height: auto; grid-template-rows: minmax(0, 1fr); opacity: 0; animation: cpturn 12s infinite; }
+  .cpx .s2 { animation-delay: 4s; }
+  .cpx .s3 { animation-delay: 8s; }
+  @keyframes cpturn { 0%, 30% { opacity: 1; } 33.4%, 97% { opacity: 0; } 100% { opacity: 1; } }
+  .cpcap { display: flex; justify-content: center; gap: 14px; margin-top: 10px; font-size: 12.5px; color: rgba(255,255,255,.45); }
+  .cpcap > span { animation: cpcap 12s infinite; }
+  .cpcap .c2 { animation-delay: 4s; }
+  .cpcap .c3 { animation-delay: 8s; }
+  @keyframes cpcap { 0%, 30% { color: var(--copper-soft); } 33.4%, 97% { color: rgba(255,255,255,.45); } 100% { color: var(--copper-soft); } }
+  @media (prefers-reduced-motion: reduce) {
+    .cpx .cs, .cpcap > span { animation: none; }
+    .cpx .s1 { opacity: 1; }
+    .cpcap .c1 { color: var(--copper-soft); }
+  }
+  .cp .row { position: relative; }
+  .cp .row .eq { position: absolute; inset-inline-end: 14px; top: 50%; transform: translateY(-50%); display: flex; gap: 1.5px; align-items: flex-end; height: 10px; }
+  .cp .row .eq i { width: 2px; background: #0a84ff; border-radius: 1px; height: 60%; }
+  .cp .row .eq i:nth-child(2) { height: 100%; }
+  .cp .row .eq i:nth-child(3) { height: 40%; }
+  .cp .row .chev { position: absolute; inset-inline-end: 2px; top: 50%; width: 6px; height: 6px; border-top: 1.5px solid #636366; border-right: 1.5px solid #636366; transform: translateY(-50%) rotate(45deg); }
+  html[lang="ar"] .cp .row .chev { transform: translateY(-50%) rotate(-135deg); }
+  .cp .np { flex: 1; display: grid; grid-template-columns: 44% 1fr; gap: 12px; align-items: center; padding: 10px 12px 10px 10px; }
+  .cp .art { position: relative; aspect-ratio: 1; border-radius: 6px; overflow: hidden; background: linear-gradient(#2A3A47, #121A22); direction: rtl; font-family: Mishafi, "Geeza Pro", "Noto Naskh Arabic", serif; text-align: center; }
+  .cp .art .f1 { position: absolute; inset: 5%; border: 1.5px solid #B5713E; border-radius: 6%; }
+  .cp .art .f2 { position: absolute; inset: 7.3%; border: .6px solid rgba(220,180,140,.45); border-radius: 4%; }
+  .cp .art .lbl { position: absolute; top: 18%; inset-inline: 0; font-size: 11px; color: #DCB48C; line-height: 1; }
+  .cp .art .nm { position: absolute; top: 34%; inset-inline: 0; font-size: 30px; color: #F6F1EA; line-height: 1.1; }
+  .cp .art .rule { position: absolute; top: 74%; left: 44%; width: 12%; height: 1.5px; background: #B5713E; border-radius: 1px; }
+  .cp .art .ap { position: absolute; top: 79%; inset-inline: 0; font-size: 8.5px; color: #93A6B5; line-height: 1; }
+  .cp .npr { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+  .cp .npr b { font-size: 11.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cp .npr > span { font-size: 9.5px; color: #ebebf5; opacity: .75; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cp .npr small { font-size: 8.5px; color: #8e8e93; }
+  .cp .prog { height: 3px; border-radius: 2px; background: #3a3a3c; margin-top: 8px; overflow: hidden; }
+  .cp .prog i { display: block; height: 100%; width: 29%; background: #fff; }
+  .cp .times { display: flex; justify-content: space-between; font-size: 7.5px; color: #8e8e93; margin-top: 2px; direction: ltr; }
+  .cp .ctl { display: flex; justify-content: space-around; align-items: center; margin-top: 4px; direction: ltr; }
+  .cp .ctl svg { width: 15px; height: 15px; color: #fff; }
+  .cp .ctl svg.big { width: 22px; height: 22px; }
+  .cp .rep { display: flex; justify-content: center; margin-top: 4px; }
+  .cp .rep svg { width: 12px; height: 12px; color: #0a84ff; }
 
   /* The visitor's own store comes first. */
   .stores .mine { order: -1; }
@@ -298,7 +337,13 @@
     <symbol id="cp-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol>
     <symbol id="cp-moon" viewBox="0 0 24 24" fill="currentColor"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></symbol>
     <symbol id="cp-rise" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 16a5 5 0 0 1 10 0M3 19h18M12 4v5M9.5 6.5 12 4l2.5 2.5M4.8 11.8l1.4 1.4M19.2 11.8l-1.4 1.4"/></symbol>
-    <symbol id="cp-book" viewBox="0 0 24 24" fill="currentColor"><path d="M5 3.5A1.5 1.5 0 0 1 6.5 2H19v17H6.5a1.5 1.5 0 0 0 0 3H19v-1.5H6.6a.5.5 0 0 1 0-1H19"/></symbol>
+    <symbol id="cp-book" viewBox="0 0 24 24" fill="currentColor"><path d="M7 2.5h11a1.5 1.5 0 0 1 1.5 1.5v15a1.5 1.5 0 0 1-1.5 1.5H7A2.5 2.5 0 0 1 4.5 18V5A2.5 2.5 0 0 1 7 2.5z"/><path d="M8 2.5v18" stroke="#000" stroke-width="1.2" opacity=".35"/></symbol>
+    <symbol id="cp-wave" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/></symbol>
+    <symbol id="cp-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></symbol>
+    <symbol id="cp-prev" viewBox="0 0 24 24" fill="currentColor"><path d="M11 6v12L3 12zM20 6v12l-8-6z"/></symbol>
+    <symbol id="cp-next" viewBox="0 0 24 24" fill="currentColor"><path d="M4 6v12l8-6zM13 6v12l8-6z"/></symbol>
+    <symbol id="cp-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></symbol>
+    <symbol id="cp-repeat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l3 3-3 3M4 11V9a4 4 0 0 1 4-4h12M7 22l-3-3 3-3M20 13v2a4 4 0 0 1-4 4H4"/></symbol>
   </defs>
 </svg>
 
@@ -435,7 +480,7 @@
           <p class="lead"><span data-ar>دون أن تفتح التطبيق: الوقت المتبقي، وآية اليوم، وأذكارك.</span><span data-en>Without opening the app: the time left, the verse of the day and your azkar.</span></p>
           <ul class="ticks">
             <li><span data-ar>مواقيت الصلاة وآية اليوم والأذكار، بأحجام صغيرة ومتوسطة وكبيرة</span><span data-en>Prayer times, verse of the day and azkar, in small, medium and large</span></li>
-            <li><span data-ar>الصلاة القادمة والتاريخ الهجري على شاشة القفل في iPhone</span><span data-en>The next prayer and the Hijri date on the iPhone Lock Screen</span></li>
+            <li><span data-ar>الصلاة القادمة وآية اليوم على شاشة القفل في iPhone</span><span data-en>The next prayer and the verse of the day on the iPhone Lock Screen</span></li>
             <li><span data-ar>وعلى Apple Watch أيضاً</span><span data-en>And on Apple Watch too</span></li>
           </ul>
         </div>
@@ -449,15 +494,7 @@
       <div class="wrow">
         <div class="lockcard">
           <h3><span data-ar>على شاشة القفل</span><span data-en>On the Lock Screen</span></h3>
-          <div class="lockscreen">
-            <img data-ar class="l-inline" src="img/lock-inline-ar.png" alt="" loading="lazy"><img data-en class="l-inline" src="img/lock-inline-en.png" alt="" loading="lazy">
-            <b class="l-clock">9:41</b>
-            <div class="l-row">
-              <img data-ar class="l-ring" src="img/lock-ring-ar.png" alt="" loading="lazy"><img data-en class="l-ring" src="img/lock-ring-en.png" alt="" loading="lazy">
-              <img data-ar class="l-rect" src="img/lock-rect-ar.png" alt="" loading="lazy"><img data-en class="l-rect" src="img/lock-rect-en.png" alt="" loading="lazy">
-            </div>
-            <img data-ar class="l-hijri" src="img/lock-hijri-ar.png" alt="" loading="lazy"><img data-en class="l-hijri" src="img/lock-hijri-en.png" alt="" loading="lazy">
-          </div>
+          <div class="lockshot"><img data-ar src="img/devices/lock-verse-ar.webp" alt="" loading="lazy"><img data-en src="img/devices/lock-verse-en.webp" alt="" loading="lazy"><img class="zoom" data-ar src="img/devices/lock-widgets-ar.webp" alt="" loading="lazy"><img class="zoom" data-en src="img/devices/lock-widgets-en.webp" alt="" loading="lazy"></div>
         </div>
         <div class="stylecard">
           <h3><span data-ar>أربعة مظاهر، والودجات تتبعها</span><span data-en>Four themes, and the widgets follow</span></h3>
@@ -486,7 +523,7 @@
           <p><span data-ar>تعمل مع هاتفك iPhone.</span><span data-en>Works with your iPhone.</span></p>
         </div>
         <div class="dcard">
-          <div class="stage"><div class="cp" aria-hidden="true"><div class="cs"><div class="dock"><span>9:41</span><i class="me"></i><i></i><i></i><i></i></div><div class="main"><div class="list"><div class="sh"><span data-ar>الموقع</span><span data-en>Location</span><small><span data-ar>القاهرة</span><span data-en>Cairo</span></small></div><div class="row"><svg><use href="#cp-sun"/></svg><div><b><span data-ar>التالي: العصر</span><span data-en>Next: Asr</span></b><small><span data-ar>٢:٤١ م · بعد 1 س 11 د</span><span data-en>2:41 PM · in 1h 11m</span></small><div class="bar"><i></i></div></div></div><div class="sh" style="margin-top:6px"><span data-ar>اليوم</span><span data-en>Today</span></div><div class="row"><svg><use href="#cp-rise"/></svg><div><b><span data-ar>الفجر</span><span data-en>Fajr</span></b><small><span data-ar>٥:١٣ ص</span><span data-en>5:13 AM</span></small></div></div><div class="row"><svg><use href="#cp-sun"/></svg><div><b><span data-ar>الظهر</span><span data-en>Dhuhr</span></b><small><span data-ar>١١:٥٣ ص</span><span data-en>11:53 AM</span></small></div></div><div class="row"><svg><use href="#cp-sun"/></svg><div><b><span data-ar>العصر •</span><span data-en>Asr •</span></b><small><span data-ar>٢:٤١ م</span><span data-en>2:41 PM</span></small></div></div></div><div class="tabs"><span class="on"><svg><use href="#cp-moon"/></svg><span data-ar>الصلاة</span><span data-en>Prayer</span></span><span><svg><use href="#cp-book"/></svg><span data-ar>القرآن</span><span data-en>Quran</span></span></div></div></div></div></div>
+          <div class="stage"><div class="cpx" aria-hidden="true"><div class="cp"><div class="cs s1"><div class="dock"><span>9:41</span><i class="me"></i><i></i><i></i><i></i></div><div class="main"><div class="list"><div class="sh"><span data-ar>الموقع</span><span data-en>Location</span><small><span data-ar>القاهرة</span><span data-en>Cairo</span></small></div><div class="row"><svg><use href="#cp-sun"/></svg><div><b><span data-ar>التالي: العصر</span><span data-en>Next: Asr</span></b><small><span data-ar>٢:٤١ م · بعد 1 س 11 د</span><span data-en>2:41 PM · in 1h 11m</span></small><div class="bar"><i></i></div></div></div><div class="sh" style="margin-top:6px"><span data-ar>اليوم</span><span data-en>Today</span></div><div class="row"><svg><use href="#cp-rise"/></svg><div><b><span data-ar>الفجر</span><span data-en>Fajr</span></b><small><span data-ar>٥:١٣ ص</span><span data-en>5:13 AM</span></small></div></div><div class="row"><svg><use href="#cp-sun"/></svg><div><b><span data-ar>الظهر</span><span data-en>Dhuhr</span></b><small><span data-ar>١١:٥٣ ص</span><span data-en>11:53 AM</span></small></div></div><div class="row"><svg><use href="#cp-sun"/></svg><div><b><span data-ar>العصر •</span><span data-en>Asr •</span></b><small><span data-ar>٢:٤١ م</span><span data-en>2:41 PM</span></small></div></div></div><div class="tabs"><span class="on"><svg><use href="#cp-moon"/></svg><span data-ar>الصلاة</span><span data-en>Prayer</span></span><span><svg><use href="#cp-book"/></svg><span data-ar>القرآن</span><span data-en>Quran</span></span></div></div></div><div class="cs s2"><div class="dock"><span>9:41</span><i class="me"></i><i></i><i></i><i></i></div><div class="main"><div class="list"><div class="row"><svg><use href="#cp-wave"/></svg><div><b><span data-ar>قيد التشغيل: الكهف</span><span data-en>Currently Playing: Al-Kahf</span></b><small><span data-ar>عبد الباسط عبد الصمد</span><span data-en>Abdul Basit Abdul Samad</span></small></div><i class="eq"><i></i><i></i><i></i></i></div><div class="row"><svg><use href="#cp-mic"/></svg><div><b><span data-ar>القارئ</span><span data-en>Reciter</span></b><small><span data-ar>عبد الباسط عبد الصمد</span><span data-en>Abdul Basit Abdul Samad</span></small></div><i class="chev"></i></div><div class="row"><span></span><div><b><span data-ar>السور <bdi dir="ltr">1-12</bdi></span><span data-en>Surahs 1-12</span></b><small><span data-ar>الفاتحة - يوسف</span><span data-en>Al-Fatihah - Yusuf</span></small></div><i class="chev"></i></div><div class="row"><span></span><div><b><span data-ar>السور <bdi dir="ltr">13-24</bdi></span><span data-en>Surahs 13-24</span></b><small><span data-ar>الرعد - النور</span><span data-en>Ar-Ra'd - An-Nur</span></small></div><i class="eq"><i></i><i></i><i></i></i><i class="chev"></i></div></div><div class="tabs"><span><svg><use href="#cp-moon"/></svg><span data-ar>الصلاة</span><span data-en>Prayer</span></span><span class="on"><svg><use href="#cp-book"/></svg><span data-ar>القرآن</span><span data-en>Quran</span></span></div></div></div><div class="cs s3"><div class="dock"><span>9:41</span><i class="me"></i><i></i><i></i><i></i></div><div class="main"><div class="np"><div class="art"><i class="f1"></i><i class="f2"></i><span class="lbl">سورة</span><span class="nm">الكهف</span><i class="rule"></i><span class="ap">أنيس</span></div><div class="npr"><b><span data-ar>الكهف - آية ١٠</span><span data-en>Al-Kahf - Verse 10</span></b><span><span data-ar>عبد الباسط عبد الصمد</span><span data-en>Abdul Basit Abdul Samad</span></span><small>القرآن الكريم</small><div class="prog"><i></i></div><div class="times"><span>1:42</span><span>-4:18</span></div><div class="ctl"><svg><use href="#cp-prev"/></svg><svg class="big"><use href="#cp-pause"/></svg><svg><use href="#cp-next"/></svg></div><div class="rep"><svg><use href="#cp-repeat"/></svg></div></div></div></div></div></div><div class="cpcap"><span class="c1"><span data-ar>الصلاة</span><span data-en>Prayer</span></span><span class="c2"><span data-ar>القرآن</span><span data-en>Quran</span></span><span class="c3"><span data-ar>قيد التشغيل</span><span data-en>Now Playing</span></span></div></div></div>
           <h3>CarPlay</h3>
           <p><span data-ar>الصلاة القادمة ومواقيت اليوم على شاشة السيارة، والأذان في وقته. واستمع إلى القرآن سورةً سورة بالقارئ الذي تحبه.</span><span data-en>The next prayer and today's times on the car screen, with the adhan on time. Listen to the Quran surah by surah, with the reciter you like.</span></p>
           <p><span data-ar>عبر هاتفك iPhone.</span><span data-en>Through your iPhone.</span></p>
