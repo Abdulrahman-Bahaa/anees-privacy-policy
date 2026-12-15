@@ -101,17 +101,6 @@
   .lead { font-size: 18px; color: var(--text2); margin: 0 0 34px; max-width: 36em; }
   .eyebrow { color: var(--copper-text); font-weight: 700; font-size: 14px; letter-spacing: .3px; margin-bottom: 6px; }
 
-  .features { display: grid; grid-template-columns: 1fr; gap: 14px; }
-  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 22px; }
-  .card .ic { width: 44px; height: 44px; border-radius: 13px; display: grid; place-items: center;
-    background: linear-gradient(135deg, var(--ink700), var(--ink900)); color: var(--copper-soft); margin-bottom: 14px; }
-  .card .ic svg { width: 24px; height: 24px; }
-  @media (max-width: 639px) {
-    .card { display: grid; grid-template-columns: 44px 1fr; column-gap: 14px; padding: 18px; }
-    .card .ic { grid-row: span 2; margin: 0; }
-  }
-  .card h3 { margin: 0 0 4px; font-size: 18px; color: var(--ink900); }
-  .card p { margin: 0; color: var(--text2); font-size: 15.5px; }
 
   .screens { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 22px 18px; margin: 0 -22px; scrollbar-width: none; }
   .screens::-webkit-scrollbar { display: none; }
@@ -122,12 +111,6 @@
   .more span.chip { display: inline-flex; align-items: center; gap: 8px; background: var(--surface); border: 1px solid var(--line);
     border-radius: 999px; padding: 7px 16px; font-size: 15px; color: var(--ink900); font-weight: 600; }
   .more span.chip::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--copper); }
-  .themes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
-  .themes figure { margin: 0; }
-  .themes img { width: 100%; aspect-ratio: 640 / 1391; object-fit: cover; border-radius: 26px; border: 5px solid #0a0f10; box-shadow: 0 16px 34px rgba(7,44,51,.22); }
-  .themes figcaption { text-align: center; margin-top: 10px; font-weight: 700; color: var(--ink900); }
-  .themes figcaption small { display: block; font-weight: 500; color: var(--text2); font-size: 13px; }
-  .themes .def { display: inline-block; font-size: 11px; font-weight: 700; color: #fff; background: var(--copper); border-radius: 999px; padding: 0 8px; margin-inline-start: 6px; vertical-align: 2px; }
   .wgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; margin-top: 8px; }
   .wgrid img { width: 100%; filter: drop-shadow(0 12px 24px rgba(7,44,51,.16)); }
   .wgrid .w-large, .wgrid .w-med { grid-column: 1 / -1; }
@@ -206,13 +189,89 @@
   footer a.mail svg { width: 17px; height: 17px; flex: none; color: var(--copper-text); }
   footer nav { padding: 0; gap: 18px; justify-content: flex-start; }
 
+  /* Supported devices: a line in the hero, and a section with the watch, car and Wear OS screens.
+     The watch and car screens are drawn here from the native code's own layout and colours
+     (ios/ANEESWatch/PrayerTimesView.swift, android/wear/.../PrayerTimesScreen.kt,
+     ios/Runner/CarPlaySceneDelegate.swift), so they stay sharp and switch language with the page. */
+  .devline { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 14px; padding: 0; margin: -8px 0 24px; font-size: 14px; }
+  .devline a { display: inline-flex; align-items: center; gap: 6px; color: rgba(255,255,255,.82); text-decoration: none; }
+  .devline a:hover { color: #fff; }
+  .devline svg { width: 17px; height: 17px; flex: none; color: var(--copper-soft); }
+  .devline svg + svg, .devline a > svg:not(:first-child) { margin-inline-start: 6px; }
+  .devline .soon-dev a { color: rgba(255,255,255,.55); }
+  .devline .soon-dev svg { color: rgba(239,167,121,.6); }
+  .devline em, .dcard em.soon { font-style: normal; font-size: 11px; font-weight: 700; border-radius: 999px; padding: 0 7px; }
+  .devline em { color: var(--ink900); background: rgba(239,167,121,.75); }
+
+  .dgrid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  .dcard { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12); border-radius: 24px; padding: 24px 22px 22px; display: flex; flex-direction: column; }
+  .dcard .stage { display: grid; place-items: center; min-height: 236px; margin-bottom: 18px; }
+  .dcard h3 { margin: 0 0 4px; font-size: 19px; color: #fff; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .dcard p { margin: 0; color: rgba(255,255,255,.74); font-size: 15.5px; }
+  .dcard p + p { margin-top: 8px; font-size: 14px; color: rgba(255,255,255,.55); }
+  .dcard em.soon { color: var(--ink900); background: var(--copper-soft); }
+  .dsmall { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 16px; }
+  .dsmall div { display: grid; grid-template-columns: 40px 1fr; column-gap: 14px; align-items: start; border-radius: 20px; padding: 18px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12); }
+  .dsmall svg { width: 40px; height: 40px; grid-row: span 2; color: var(--copper-soft); }
+  .dsmall b { color: #fff; font-size: 17px; display: flex; align-items: center; gap: 8px; }
+  .dsmall span { color: rgba(255,255,255,.7); font-size: 15px; }
+
+  /* Watch screen, shared by Apple Watch and Wear OS (#121A22, gold #DCBF8C, copper #B5713E). */
+  .wscreen { background: #121A22; color: #fff; text-align: center; overflow: hidden; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", Roboto, "Geeza Pro", sans-serif; }
+  .wscreen .wh { display: flex; justify-content: center; align-items: center; gap: 4px; font-size: 10px; font-weight: 700; letter-spacing: 1.4px; color: rgba(220,191,140,.85); }
+  .wscreen .wh i { width: 12px; height: 12px; border-radius: 50%; box-shadow: -3px 2px 0 0 #DCBF8C; transform: translate(2px,-1px); }
+  .wscreen .wl { font-size: 8px; font-weight: 700; letter-spacing: 1px; color: rgba(220,191,140,.65); margin-top: 6px; }
+  .wscreen .wn { font-family: "New York", Georgia, "Times New Roman", serif; font-size: 24px; font-weight: 600; line-height: 1.15; }
+  html[lang="ar"] .wscreen .wn { font-family: "Geeza Pro", "Noto Naskh Arabic", serif; }
+  html[lang="ar"] .wscreen .wh, html[lang="ar"] .wscreen .wl { letter-spacing: .2px; }
+  .wscreen .wt { font-size: 16px; font-weight: 500; color: #DCBF8C; line-height: 1.3; }
+  .wscreen .wc { font-size: 11px; color: rgba(255,255,255,.45); margin-top: 2px; }
+  .wscreen hr { border: 0; height: 1px; background: rgba(220,191,140,.2); margin: 6px 4px 4px; }
+  .wscreen .wr { display: flex; justify-content: space-between; font-size: 12px; padding: 3px 6px; border-radius: 6px; color: rgba(255,255,255,.7); line-height: 1.25; }
+  .wscreen .wr span:last-child { font-size: 11px; color: rgba(255,255,255,.5); }
+  .wscreen .wr.past span { color: rgba(255,255,255,.3) !important; }
+  .wscreen .wr.next { background: rgba(181,113,62,.18); color: #fff; font-weight: 600; }
+  .wscreen .wr.next span:last-child { color: #DCBF8C; }
+  .aw { position: relative; width: 172px; height: 214px; border-radius: 44px; padding: 9px; background: linear-gradient(145deg, #3a3f44, #16191c); box-shadow: 0 24px 50px rgba(0,0,0,.45); }
+  .aw::before, .aw::after { content: ""; position: absolute; left: 22px; right: 22px; height: 40px; background: #1d2a2f; z-index: -1; }
+  .aw::before { top: -30px; border-radius: 14px 14px 0 0; }
+  .aw::after { bottom: -30px; border-radius: 0 0 14px 14px; }
+  .aw .crown { position: absolute; right: -6px; top: 46px; width: 7px; height: 30px; border-radius: 3px; background: #4a4f55; }
+  .aw .wscreen { height: 100%; border-radius: 36px; padding: 12px 10px 0; }
+  .wo { position: relative; width: 200px; height: 200px; border-radius: 50%; padding: 12px; background: linear-gradient(145deg, #4b5056, #1a1d20); box-shadow: 0 24px 50px rgba(0,0,0,.45); }
+  .wo::before { content: ""; position: absolute; right: -5px; top: 74px; width: 8px; height: 26px; border-radius: 3px; background: #555a60; }
+  .wo .wr:not(.next) { display: none; }
+  .wo .wscreen { height: 100%; border-radius: 50%; padding: 22px 26px 0; }
+
+  /* CarPlay: the Prayer tab's list in dark mode, with the CarPlay status column. */
+  .cp { width: 100%; max-width: 340px; aspect-ratio: 16 / 10; border-radius: 18px; padding: 8px; background: #0b0b0c; box-shadow: 0 24px 50px rgba(0,0,0,.45), inset 0 0 0 2px #2b2e31; }
+  .cp .cs { height: 100%; border-radius: 11px; overflow: hidden; display: grid; grid-template-columns: 40px 1fr; background: #000; color: #fff; direction: ltr; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", Roboto, "Geeza Pro", sans-serif; }
+  .cp .dock { background: #151517; display: flex; flex-direction: column; align-items: center; gap: 9px; padding: 8px 0; font-size: 9.5px; font-weight: 600; }
+  .cp .dock i { width: 22px; height: 22px; border-radius: 6px; background: #2c2c2e; display: block; }
+  .cp .dock i.me { background: linear-gradient(145deg, #1A4B58, #072C33); box-shadow: inset 0 0 0 1px rgba(239,167,121,.6); }
+  .cp .main { display: flex; flex-direction: column; min-width: 0; }
+  html[lang="ar"] .cp .main { direction: rtl; }
+  .cp .list { flex: 1; padding: 6px 10px 0; overflow: hidden; }
+  .cp .sh { font-size: 10px; font-weight: 700; color: #fff; margin-top: 2px; }
+  .cp .sh small { display: block; font-size: 8.5px; font-weight: 500; color: #8e8e93; }
+  .cp .row { display: grid; grid-template-columns: 18px 1fr; column-gap: 8px; align-items: center; padding: 4px 0; border-bottom: 1px solid #1f1f22; }
+  .cp .row svg { width: 15px; height: 15px; color: #fff; }
+  .cp .row b { font-size: 10.5px; font-weight: 600; display: block; line-height: 1.25; }
+  .cp .row small { font-size: 8.5px; color: #8e8e93; display: block; line-height: 1.25; }
+  .cp .bar { height: 3px; border-radius: 2px; background: #3a3a3c; margin-top: 3px; overflow: hidden; }
+  .cp .bar i { display: block; height: 100%; width: 72%; background: #0a84ff; }
+  .cp .tabs { display: flex; justify-content: center; gap: 34px; padding: 4px 0 5px; background: #111113; border-top: 1px solid #1f1f22; font-size: 8.5px; color: #8e8e93; }
+  .cp .tabs span { display: flex; flex-direction: column; align-items: center; gap: 1px; }
+  .cp .tabs svg { width: 13px; height: 13px; }
+  .cp .tabs .on { color: #0a84ff; }
+
   /* The visitor's own store comes first. */
   .stores .mine { order: -1; }
 
   @media (min-width: 640px) {
-    .features { grid-template-columns: 1fr 1fr; }
     .promise { grid-template-columns: repeat(3, 1fr); }
     .strip img { width: 200px; }
+    .dsmall { grid-template-columns: repeat(3, 1fr); }
   }
   @media (min-width: 940px) {
     .hero-grid { grid-template-columns: 1.1fr .9fr; padding-top: 40px; }
@@ -221,14 +280,13 @@
     .float { width: 290px; bottom: 60px; }
     html[dir="rtl"] .float { right: auto; left: 0; }
     html[dir="ltr"] .float { left: auto; right: 0; }
-    .features { grid-template-columns: repeat(3, 1fr); }
-    .themes { grid-template-columns: repeat(4, 1fr); gap: 26px; }
     .split { grid-template-columns: 1fr 1fr; gap: 64px; }
     .wrow { grid-template-columns: 1fr 1fr; }
     .wgrid { grid-template-columns: repeat(4, 1fr); gap: 20px; }
     .wgrid .w-large { grid-column: 1 / 3; grid-row: 1 / 3; }
     .wgrid .w-med { grid-column: 3 / 5; grid-row: 2; }
     .wstyles { grid-template-columns: repeat(4, 1fr); }
+    .dgrid { grid-template-columns: repeat(3, 1fr); }
     .split.flip > :first-child { order: 2; }
     .strip { justify-content: center; overflow: visible; margin: 0; padding: 6px 0 18px; }
     .strip img { width: 160px; }
@@ -240,6 +298,21 @@
 </style>
 </head>
 <body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="d-iphone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.6"/><path d="M11 18.6h2"/></symbol>
+    <symbol id="d-ipad" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2.4"/><path d="M11 18.2h2"/></symbol>
+    <symbol id="d-watch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="6" width="11" height="12" rx="3.2"/><path d="M9 6l.6-3.4h4.8L15 6M9 18l.6 3.4h4.8L15 18M17.5 10.5h1"/></symbol>
+    <symbol id="d-car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16v-3.6l2.1-5A2.2 2.2 0 0 1 8.1 6h7.8a2.2 2.2 0 0 1 2 1.4l2.1 5V16"/><path d="M3.5 12.4h17V16a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1z"/><path d="M6 17v2h2.4v-2M15.6 17v2H18v-2"/><circle cx="7.4" cy="14.6" r=".6" fill="currentColor"/><circle cx="16.6" cy="14.6" r=".6" fill="currentColor"/></symbol>
+    <symbol id="d-android" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 17.5v-4a6.5 6.5 0 0 1 13 0v4z"/><path d="M8.3 8.6 6.6 5.8M15.7 8.6l1.7-2.8"/><circle cx="9.6" cy="13" r=".7" fill="currentColor"/><circle cx="14.4" cy="13" r=".7" fill="currentColor"/></symbol>
+    <symbol id="d-wear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="6"/><path d="M9.2 6.7 9.8 2.6h4.4l.6 4.1M9.2 17.3l.6 4.1h4.4l.6-4.1M18 12h.8"/></symbol>
+    <symbol id="cp-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol>
+    <symbol id="cp-moon" viewBox="0 0 24 24" fill="currentColor"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></symbol>
+    <symbol id="cp-rise" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 16a5 5 0 0 1 10 0M3 19h18M12 4v5M9.5 6.5 12 4l2.5 2.5M4.8 11.8l1.4 1.4M19.2 11.8l-1.4 1.4"/></symbol>
+    <symbol id="cp-book" viewBox="0 0 24 24" fill="currentColor"><path d="M5 3.5A1.5 1.5 0 0 1 6.5 2H19v17H6.5a1.5 1.5 0 0 0 0 3H19v-1.5H6.6a.5.5 0 0 1 0-1H19"/></symbol>
+  </defs>
+</svg>
 
 <header class="hero">
   <div class="wrap">
@@ -255,6 +328,13 @@
           <span data-ar>مواقيت الصلاة والأذان، والمصحف كاملاً بصوت ١٢ قارئاً، والقبلة، والأذكار، في تطبيق واحد هادئ.</span>
           <span data-en>Prayer times and adhan, the full mushaf with 12 reciters, Qibla and azkar, in one calm app.</span>
         </p>
+        <ul class="devline" aria-label="Devices">
+          <li><a href="#devices"><svg><use href="#d-iphone"/></svg>iPhone</a></li>
+          <li><a href="#devices"><svg><use href="#d-ipad"/></svg>iPad</a></li>
+          <li><a href="#devices"><svg><use href="#d-watch"/></svg>Apple Watch</a></li>
+          <li><a href="#devices"><svg><use href="#d-car"/></svg>CarPlay</a></li>
+          <li class="soon-dev" data-play-soon-item><a href="#devices"><svg><use href="#d-android"/></svg>Android<svg><use href="#d-wear"/></svg>Wear OS<em data-play-soon><span data-ar>قريباً</span><span data-en>soon</span></em></a></li>
+        </ul>
         <div class="stores" data-stores></div>
         <p class="note" data-play-note>
           <span data-ar>متاح الآن على iPhone وiPad، وقريباً على Android.</span>
@@ -285,55 +365,6 @@
       <div class="eyebrow"><span data-ar>كل ما تحتاجه</span><span data-en>Everything you need</span></div>
       <h2><span data-ar>صلاتك وقرآنك وأذكارك في مكان واحد</span><span data-en>Your prayer, Quran and azkar in one place</span></h2>
       <p class="lead"><span data-ar>افتحه وابدأ مباشرة. لا تسجيل، ولا إعلانات بين صلاة وأخرى.</span><span data-en>Open it and start. No sign-up, and no ads between one prayer and the next.</span></p>
-      <div class="features">
-        <div class="card">
-          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg></div>
-          <h3><span data-ar>مواقيت الصلاة والأذان</span><span data-en>Prayer times and adhan</span></h3>
-          <p><span data-ar>تُحسب على جهازك من موقعك أو مدينتك، مع أذان بأربعة أصوات وعدّ تنازلي للصلاة القادمة.</span><span data-en>Worked out on your phone from your location or city, with four adhan voices and a countdown to the next prayer.</span></p>
-        </div>
-        <div class="card">
-          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-2-1.5-5-2-8-1.5v14c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-14c-3-.5-6 0-8 1.5z"/><path d="M12 6v14"/></svg></div>
-          <h3><span data-ar>المصحف كاملاً بالتلاوة</span><span data-en>The full Quran, recited</span></h3>
-          <p><span data-ar>صفحات المصحف، و١٢ قارئاً مع تظليل الآية، وتحميل التلاوة للاستماع دون إنترنت.</span><span data-en>Mushaf pages, 12 reciters with the verse highlighted as it plays, and downloads to listen offline.</span></p>
-        </div>
-        <div class="card">
-          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></div>
-          <h3><span data-ar>القبلة</span><span data-en>Qibla</span></h3>
-          <p><span data-ar>بوصلة مباشرة نحو الكعبة المشرفة، مع المسافة إليها.</span><span data-en>A live compass to the Kaaba, with the distance to it.</span></p>
-        </div>
-        <div class="card">
-          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"/><circle cx="18" cy="10" r="2"/><circle cx="16" cy="17" r="2"/><circle cx="8" cy="17" r="2"/><circle cx="6" cy="10" r="2"/></svg></div>
-          <h3><span data-ar>الأذكار بعدّاد</span><span data-en>Azkar with a counter</span></h3>
-          <p><span data-ar>أذكار الصباح والمساء وبعد الصلاة والنوم، ذكرٌ في كل مرة مع عدّاد باللمس.</span><span data-en>Morning, evening, after-prayer and sleep azkar, one at a time with a tap counter.</span></p>
-        </div>
-        <div class="card">
-          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4M9 15l2 2 4-4"/></svg></div>
-          <h3><span data-ar>متابعة الصلوات</span><span data-en>Prayer tracker</span></h3>
-          <p><span data-ar>سجّل صلواتك الخمس وتابع أيامك وشهرك في نظرة واحدة.</span><span data-en>Log your five prayers and see your days and month at a glance.</span></p>
-        </div>
-        <div class="card">
-          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg></div>
-          <h3><span data-ar>المحفوظات وهدف يومي</span><span data-en>Saved verses and a daily goal</span></h3>
-          <p><span data-ar>احفظ الآية بلمسة وأضف إليها ملاحظة، وتجد آياتك المحفوظة وملاحظاتك وتظليلك في مكان واحد، مع هدف يومي للقراءة.</span><span data-en>Save a verse with one tap and add a note. Your saved verses, notes and highlights are in one place, with a daily reading goal.</span></p>
-        </div>
-      </div>
-      <div class="more">
-        <span class="chip"><span data-ar>أربعة أصوات للأذان</span><span data-en>Four adhan voices</span></span>
-        <span class="chip"><span data-ar>أذان قصير أو كامل</span><span data-en>Short or full adhan</span></span>
-        <span class="chip"><span data-ar>التاريخ الهجري</span><span data-en>Hijri date</span></span>
-        <span class="chip"><span data-ar>بحث في القرآن بالعربية</span><span data-en>Arabic Quran search</span></span>
-        <span class="chip"><span data-ar>تكرار آية أو سورة</span><span data-en>Repeat a verse or surah</span></span>
-        <span class="chip"><span data-ar>تشغيل جزء كامل</span><span data-en>Play a whole juz’</span></span>
-        <span class="chip"><span data-ar>تظليل بأربعة ألوان</span><span data-en>Highlights in four colours</span></span>
-        <span class="chip"><span data-ar>Apple Watch</span><span data-en>Apple Watch</span></span>
-        <span class="chip"><span data-ar>CarPlay</span><span data-en>CarPlay</span></span>
-        <span class="chip"><span data-ar>عربي وإنجليزي</span><span data-en>Arabic and English</span></span>
-      </div>
-    </div>
-  </section>
-
-  <section style="padding-top: 0">
-    <div class="wrap">
       <div class="screens">
         <figure><img data-ar src="shots/ar_home.webp" alt="الرئيسية" loading="lazy"><img data-en src="shots/en_home.webp" alt="Home" loading="lazy"><figcaption><span data-ar>الرئيسية</span><span data-en>Home</span></figcaption></figure>
         <figure><img data-ar src="shots/ar_prayer_home.webp" alt="الصلاة" loading="lazy"><img data-en src="shots/en_prayer_home.webp" alt="Prayer" loading="lazy"><figcaption><span data-ar>الصلاة</span><span data-en>Prayer</span></figcaption></figure>
@@ -341,8 +372,19 @@
         <figure><img data-ar src="shots/ar_azkar.webp" alt="الأذكار" loading="lazy"><img data-en src="shots/en_azkar.webp" alt="Azkar" loading="lazy"><figcaption><span data-ar>الأذكار</span><span data-en>Azkar</span></figcaption></figure>
         <figure><img data-ar src="shots/ar_qibla.webp" alt="القبلة" loading="lazy"><img data-en src="shots/en_qibla.webp" alt="Qibla" loading="lazy"><figcaption><span data-ar>القبلة</span><span data-en>Qibla</span></figcaption></figure>
       </div>
+      <div class="more">
+        <span class="chip"><span data-ar>أربعة أصوات للأذان</span><span data-en>Four adhan voices</span></span>
+        <span class="chip"><span data-ar>أذان قصير أو كامل</span><span data-en>Short or full adhan</span></span>
+        <span class="chip"><span data-ar>التاريخ الهجري</span><span data-en>Hijri date</span></span>
+        <span class="chip"><span data-ar>متابعة الختمة</span><span data-en>Khatmah tracker</span></span>
+        <span class="chip"><span data-ar>هدف يومي للقراءة</span><span data-en>Daily reading goal</span></span>
+        <span class="chip"><span data-ar>بحث في القرآن بالعربية</span><span data-en>Arabic Quran search</span></span>
+        <span class="chip"><span data-ar>تشغيل جزء كامل</span><span data-en>Play a whole juz’</span></span>
+        <span class="chip"><span data-ar>عربي وإنجليزي</span><span data-en>Arabic and English</span></span>
+      </div>
     </div>
   </section>
+
 
   <section class="dark">
     <div class="wrap">
@@ -363,21 +405,40 @@
   </section>
 
   <section>
-    <div class="wrap split flip">
-      <div>
-        <div class="eyebrow"><span data-ar>متابعة الصلوات</span><span data-en>Prayer tracker</span></div>
-        <h2><span data-ar>حافظ على صلواتك يوماً بيوم</span><span data-en>Keep your prayers, day by day</span></h2>
-        <p class="lead"><span data-ar>سجّل كل صلاة بعد أدائها، وانظر إلى شهرك وسلسلة أيامك في نظرة واحدة.</span><span data-en>Log each prayer once you've prayed it, and see your month and your streak at a glance.</span></p>
-        <ul class="ticks">
-          <li><span data-ar>في وقتها، أو في جماعة، أو متأخرة، أو قضاء</span><span data-en>On time, in congregation, late or made up</span></li>
-          <li><span data-ar>تذكير لطيف، وزر «صلّيت» في الإشعار نفسه</span><span data-en>A gentle reminder, with a “Prayed” button right in the notification</span></li>
-        </ul>
+    <div class="wrap">
+      <div class="eyebrow"><span data-ar>جديد في ٢٫٠</span><span data-en>New in 2.0</span></div>
+      <h2><span data-ar>خلفيات تذكّرك بالله</span><span data-en>Wallpapers that remind you of Allah</span></h2>
+      <p class="lead"><span data-ar>أربعة عشر تصميماً بألوان تختارها، لشاشة القفل والشاشة الرئيسية، تحفظها من التطبيق مباشرة.</span><span data-en>Fourteen designs in colours you pick, for the Lock Screen and Home Screen, saved straight from the app.</span></p>
+      <div class="strip">
+        <img src="img/wp-crescent_dawn.jpg" alt="" loading="lazy">
+        <img src="img/wp-mihrab_teal.jpg" alt="" loading="lazy">
+        <img src="img/wp-ruqaa_paper.jpg" alt="" loading="lazy">
+        <img src="img/wp-hamd_emerald.jpg" alt="" loading="lazy">
+        <img src="img/wp-lattice_plate.jpg" alt="" loading="lazy">
+        <img src="img/wp-takbir_copper.jpg" alt="" loading="lazy">
       </div>
-      <div class="solo"><img data-ar src="shots/tracker_ar.webp" alt="متابعة الصلوات" loading="lazy"><img data-en src="shots/tracker_en.webp" alt="Prayer tracker" loading="lazy"></div>
     </div>
   </section>
 
-  <section style="padding-top: 20px">
+  <section class="dark">
+    <div class="wrap split flip">
+      <div>
+        <div class="eyebrow"><span data-ar>جديد في ٢٫٠</span><span data-en>New in 2.0</span></div>
+        <h2><span data-ar>شارك آية بصورة تليق بها</span><span data-en>Share a verse as a beautiful image</span></h2>
+        <p class="lead"><span data-ar>اضغط مطولاً على أي آية، واختر تصميماً ولوناً، ثم شاركها منشوراً أو حالة.</span><span data-en>Long-press any verse, pick a design and a colour, then share it as a post or a story.</span></p>
+        <ul class="ticks" style="--text2: rgba(255,255,255,.78)">
+          <li><span data-ar>خمسة تصاميم بخط المصحف</span><span data-en>Five designs in mushaf script</span></li>
+          <li><span data-ar>مقاس مربع للمنشورات، وطولي للحالات والقصص</span><span data-en>Square for posts, tall for stories and status</span></li>
+        </ul>
+      </div>
+      <div class="share" aria-hidden="true">
+        <img class="sq" src="img/share-night.jpg" alt="" loading="lazy">
+        <img class="st" src="img/share-story.jpg" alt="" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <section>
     <div class="wrap">
       <div>
         <div>
@@ -411,8 +472,8 @@
           </div>
         </div>
         <div class="stylecard">
-          <h3><span data-ar>تتبع مظهر التطبيق</span><span data-en>They match your app theme</span></h3>
-          <p><span data-ar>على iPhone، غيّر المظهر فتتغير الودجات معه.</span><span data-en>On iPhone, change the theme and the widgets change with it.</span></p>
+          <h3><span data-ar>أربعة مظاهر، والودجات تتبعها</span><span data-en>Four themes, and the widgets follow</span></h3>
+          <p><span data-ar>اختر للتطبيق مظهراً فاتحاً أو داكناً، أو اجعله يتبع هاتفك. وعلى iPhone تتغير الودجات معه.</span><span data-en>Pick a light or dark look for the app, or let it follow your phone. On iPhone the widgets change with it.</span></p>
           <div class="wstyles">
           <figure><img data-ar src="img/w-small-teal-ar.webp" alt="" loading="lazy"><img data-en src="img/w-small-teal-en.webp" alt="" loading="lazy"><figcaption><span data-ar>الحجر الفيروزي</span><span data-en>Teal Stone</span></figcaption></figure>
           <figure><img data-ar src="img/w-small-ink-ar.webp" alt="" loading="lazy"><img data-en src="img/w-small-ink-en.webp" alt="" loading="lazy"><figcaption><span data-ar>الإردواز</span><span data-en>Slate</span></figcaption></figure>
@@ -424,51 +485,51 @@
     </div>
   </section>
 
-  <section style="padding-top: 20px">
+  <section class="dark" id="devices">
     <div class="wrap">
-      <div class="eyebrow"><span data-ar>المظاهر</span><span data-en>Themes</span></div>
-      <h2><span data-ar>أربعة مظاهر، فاتحة وداكنة</span><span data-en>Four themes, light and dark</span></h2>
-      <p class="lead"><span data-ar>اختر مظهر التطبيق كله، أو اجعله يتبع الوضع الفاتح والداكن في هاتفك. والودجات تتبع مظهرك.</span><span data-en>Pick a look for the whole app, or let it follow your phone's light and dark mode. The widgets follow your theme.</span></p>
-      <div class="themes">
-        <figure><img data-ar src="shots/theme-tealStone-ar.webp" alt="الحجر الفيروزي" loading="lazy"><img data-en src="shots/theme-tealStone-en.webp" alt="Teal Stone" loading="lazy"><figcaption><span data-ar>الحجر الفيروزي</span><span data-en>Teal Stone</span><span class="def"><span data-ar>الافتراضي</span><span data-en>Default</span></span><small><span data-ar>فاتح</span><span data-en>Light</span></small></figcaption></figure>
-        <figure><img data-ar src="shots/theme-anees-ar.webp" alt="الإردواز" loading="lazy"><img data-en src="shots/theme-anees-en.webp" alt="Slate" loading="lazy"><figcaption><span data-ar>الإردواز</span><span data-en>Slate</span><small><span data-ar>فاتح</span><span data-en>Light</span></small></figcaption></figure>
-        <figure><img data-ar src="shots/theme-aneesNight-ar.webp" alt="منتصف الليل" loading="lazy"><img data-en src="shots/theme-aneesNight-en.webp" alt="Midnight" loading="lazy"><figcaption><span data-ar>منتصف الليل</span><span data-en>Midnight</span><small><span data-ar>داكن</span><span data-en>Dark</span></small></figcaption></figure>
-        <figure><img data-ar src="shots/theme-trueBlack-ar.webp" alt="الأسود الحالك" loading="lazy"><img data-en src="shots/theme-trueBlack-en.webp" alt="True Black" loading="lazy"><figcaption><span data-ar>الأسود الحالك</span><span data-en>True Black</span><small><span data-ar>داكن</span><span data-en>Dark</span></small></figcaption></figure>
+      <div class="eyebrow"><span data-ar>الأجهزة المدعومة</span><span data-en>Supported devices</span></div>
+      <h2><span data-ar>على معصمك، وفي سيارتك</span><span data-en>On your wrist and in your car</span></h2>
+      <p class="lead"><span data-ar>تطبيق واحد على هاتفك، وعلى ساعتك، وفي سيارتك.</span><span data-en>One app on your phone, on your watch and in your car.</span></p>
+      <div class="dgrid">
+        <div class="dcard">
+          <div class="stage" aria-hidden="true"><div class="aw"><span class="crown"></span><div class="wscreen"><div class="wh"><i></i><span data-ar>أنيس</span><span data-en>ANEES</span></div><div class="wl"><span data-ar>الصلاة القادمة</span><span data-en>NEXT PRAYER</span></div><div class="wn"><span data-ar>العصر</span><span data-en>Asr</span></div><div class="wt"><span data-ar>٢:٤١ م</span><span data-en>2:41 PM</span></div><div class="wc"><span data-ar>١ ساعة، ١١ دقيقة</span><span data-en>1 hr, 11 min</span></div><hr><div data-ar><div class="wr past"><span>الظهر</span><span>١١:٥٣ ص</span></div><div class="wr next"><span>العصر</span><span>٢:٤١ م</span></div><div class="wr"><span>المغرب</span><span>٥:٠٠ م</span></div></div><div data-en><div class="wr past"><span>Dhuhr</span><span>11:53 AM</span></div><div class="wr next"><span>Asr</span><span>2:41 PM</span></div><div class="wr"><span>Maghrib</span><span>5:00 PM</span></div></div></div></div></div>
+          <h3>Apple Watch</h3>
+          <p><span data-ar>الصلاة القادمة مع العدّ التنازلي، ومواقيت اليوم، وبوصلة القبلة. وأضف الصلاة القادمة إلى واجهة ساعتك.</span><span data-en>The next prayer with its countdown, today's times and a Qibla compass. Add the next prayer to your watch face too.</span></p>
+          <p><span data-ar>تعمل مع هاتفك iPhone.</span><span data-en>Works with your iPhone.</span></p>
+        </div>
+        <div class="dcard">
+          <div class="stage"><div class="cp" aria-hidden="true"><div class="cs"><div class="dock"><span>9:41</span><i class="me"></i><i></i><i></i><i></i></div><div class="main"><div class="list"><div class="sh"><span data-ar>الموقع</span><span data-en>Location</span><small><span data-ar>القاهرة</span><span data-en>Cairo</span></small></div><div class="row"><svg><use href="#cp-sun"/></svg><div><b><span data-ar>التالي: العصر</span><span data-en>Next: Asr</span></b><small><span data-ar>٢:٤١ م · بعد 1 س 11 د</span><span data-en>2:41 PM · in 1h 11m</span></small><div class="bar"><i></i></div></div></div><div class="sh" style="margin-top:6px"><span data-ar>اليوم</span><span data-en>Today</span></div><div class="row"><svg><use href="#cp-rise"/></svg><div><b><span data-ar>الفجر</span><span data-en>Fajr</span></b><small><span data-ar>٥:١٣ ص</span><span data-en>5:13 AM</span></small></div></div><div class="row"><svg><use href="#cp-sun"/></svg><div><b><span data-ar>الظهر</span><span data-en>Dhuhr</span></b><small><span data-ar>١١:٥٣ ص</span><span data-en>11:53 AM</span></small></div></div><div class="row"><svg><use href="#cp-sun"/></svg><div><b><span data-ar>العصر •</span><span data-en>Asr •</span></b><small><span data-ar>٢:٤١ م</span><span data-en>2:41 PM</span></small></div></div></div><div class="tabs"><span class="on"><svg><use href="#cp-moon"/></svg><span data-ar>الصلاة</span><span data-en>Prayer</span></span><span><svg><use href="#cp-book"/></svg><span data-ar>القرآن</span><span data-en>Quran</span></span></div></div></div></div></div>
+          <h3>CarPlay</h3>
+          <p><span data-ar>الصلاة القادمة ومواقيت اليوم على شاشة السيارة، والأذان في وقته. واستمع إلى القرآن سورةً سورة بالقارئ الذي تحبه.</span><span data-en>The next prayer and today's times on the car screen, with the adhan on time. Listen to the Quran surah by surah, with the reciter you like.</span></p>
+          <p><span data-ar>عبر هاتفك iPhone.</span><span data-en>Through your iPhone.</span></p>
+        </div>
+        <div class="dcard">
+          <div class="stage" aria-hidden="true"><div class="wo"><div class="wscreen"><div class="wh"><i></i><span data-ar>أنيس</span><span data-en>ANEES</span></div><div class="wl"><span data-ar>الصلاة القادمة</span><span data-en>NEXT PRAYER</span></div><div class="wn"><span data-ar>العصر</span><span data-en>Asr</span></div><div class="wt"><span data-ar>٢:٤١ م</span><span data-en>2:41 PM</span></div><div class="wc"><span data-ar>١ ساعة، ١١ دقيقة</span><span data-en>1 hr, 11 min</span></div><hr><div data-ar><div class="wr past"><span>الظهر</span><span>١١:٥٣ ص</span></div><div class="wr next"><span>العصر</span><span>٢:٤١ م</span></div><div class="wr"><span>المغرب</span><span>٥:٠٠ م</span></div></div><div data-en><div class="wr past"><span>Dhuhr</span><span>11:53 AM</span></div><div class="wr next"><span>Asr</span><span>2:41 PM</span></div><div class="wr"><span>Maghrib</span><span>5:00 PM</span></div></div></div></div></div>
+          <h3>Wear OS <em class="soon" data-play-soon><span data-ar>قريباً</span><span data-en>Soon</span></em></h3>
+          <p><span data-ar>مواقيت الصلاة، وبوصلة القبلة، وبطاقة Tile، والصلاة القادمة على واجهة الساعة. تُحسب المواقيت على الساعة نفسها، فيعمل حتى بعيداً عن هاتفك.</span><span data-en>Prayer times, a Qibla compass, a Tile and the next prayer on your watch face. The watch works out the times itself, so it keeps going away from your phone.</span></p>
+          <p><span data-ar>Samsung Galaxy Watch4 وأحدث، وPixel Watch، وساعات Wear OS 3 وأحدث.</span><span data-en>Samsung Galaxy Watch4 and newer, Pixel Watch, and other Wear OS 3+ watches.</span></p>
+        </div>
       </div>
-    </div>
-  </section>
-
-  <section class="dark">
-    <div class="wrap split flip">
-      <div>
-        <div class="eyebrow"><span data-ar>جديد في ٢٫٠</span><span data-en>New in 2.0</span></div>
-        <h2><span data-ar>شارك آية بصورة تليق بها</span><span data-en>Share a verse as a beautiful image</span></h2>
-        <p class="lead"><span data-ar>اضغط مطولاً على أي آية، واختر تصميماً ولوناً، ثم شاركها منشوراً أو حالة.</span><span data-en>Long-press any verse, pick a design and a colour, then share it as a post or a story.</span></p>
-        <ul class="ticks" style="--text2: rgba(255,255,255,.78)">
-          <li><span data-ar>خمسة تصاميم بخط المصحف</span><span data-en>Five designs in mushaf script</span></li>
-          <li><span data-ar>مقاس مربع للمنشورات، وطولي للحالات والقصص</span><span data-en>Square for posts, tall for stories and status</span></li>
-        </ul>
-      </div>
-      <div class="share" aria-hidden="true">
-        <img class="sq" src="img/share-night.jpg" alt="" loading="lazy">
-        <img class="st" src="img/share-story.jpg" alt="" loading="lazy">
+      <div class="dsmall">
+        <div><svg><use href="#d-iphone"/></svg><b>iPhone</b><span><span data-ar>التطبيق كاملاً، مع ودجات الشاشة الرئيسية وشاشة القفل.</span><span data-en>The full app, with Home Screen and Lock Screen widgets.</span></span></div>
+        <div><svg><use href="#d-ipad"/></svg><b>iPad</b><span><span data-ar>التطبيق كاملاً على شاشة أكبر.</span><span data-en>The full app on a bigger screen.</span></span></div>
+        <div><svg><use href="#d-android"/></svg><b>Android <em class="soon" data-play-soon><span data-ar>قريباً</span><span data-en>Soon</span></em></b><span><span data-ar>التطبيق كاملاً، مع ودجات الشاشة الرئيسية.</span><span data-en>The full app, with Home Screen widgets.</span></span></div>
       </div>
     </div>
   </section>
 
   <section>
-    <div class="wrap">
-      <div class="eyebrow"><span data-ar>جديد في ٢٫٠</span><span data-en>New in 2.0</span></div>
-      <h2><span data-ar>خلفيات تذكّرك بالله</span><span data-en>Wallpapers that remind you of Allah</span></h2>
-      <p class="lead"><span data-ar>أربعة عشر تصميماً بألوان تختارها، لشاشة القفل والشاشة الرئيسية، تحفظها من التطبيق مباشرة.</span><span data-en>Fourteen designs in colours you pick, for the Lock Screen and Home Screen, saved straight from the app.</span></p>
-      <div class="strip">
-        <img src="img/wp-crescent_dawn.jpg" alt="" loading="lazy">
-        <img src="img/wp-mihrab_teal.jpg" alt="" loading="lazy">
-        <img src="img/wp-ruqaa_paper.jpg" alt="" loading="lazy">
-        <img src="img/wp-hamd_emerald.jpg" alt="" loading="lazy">
-        <img src="img/wp-lattice_plate.jpg" alt="" loading="lazy">
-        <img src="img/wp-takbir_copper.jpg" alt="" loading="lazy">
+    <div class="wrap split flip">
+      <div>
+        <div class="eyebrow"><span data-ar>متابعة الصلوات</span><span data-en>Prayer tracker</span></div>
+        <h2><span data-ar>حافظ على صلواتك يوماً بيوم</span><span data-en>Keep your prayers, day by day</span></h2>
+        <p class="lead"><span data-ar>سجّل كل صلاة بعد أدائها، وانظر إلى شهرك وسلسلة أيامك في نظرة واحدة.</span><span data-en>Log each prayer once you've prayed it, and see your month and your streak at a glance.</span></p>
+        <ul class="ticks">
+          <li><span data-ar>في وقتها، أو في جماعة، أو متأخرة، أو قضاء</span><span data-en>On time, in congregation, late or made up</span></li>
+          <li><span data-ar>تذكير لطيف، وزر «صلّيت» في الإشعار نفسه</span><span data-en>A gentle reminder, with a “Prayed” button right in the notification</span></li>
+        </ul>
       </div>
+      <div class="solo"><img data-ar src="shots/tracker_ar.webp" alt="متابعة الصلوات" loading="lazy"><img data-en src="shots/tracker_en.webp" alt="Prayer tracker" loading="lazy"></div>
     </div>
   </section>
 
@@ -572,7 +633,8 @@
     if (isAndroid && CONFIG.PLAY_LIVE) android.classList.add("mine");
   });
   if (CONFIG.PLAY_LIVE) {
-    document.querySelectorAll("[data-play-note]").forEach(function (n) { n.hidden = true; });
+    document.querySelectorAll("[data-play-note], [data-play-soon]").forEach(function (n) { n.hidden = true; });
+    document.querySelectorAll("[data-play-soon-item]").forEach(function (n) { n.classList.remove("soon-dev"); });
   }
 
   // Arabic first; ?lang=en or the button switches to English.
