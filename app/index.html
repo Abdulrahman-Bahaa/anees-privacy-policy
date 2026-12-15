@@ -200,7 +200,7 @@
   .devline svg + svg, .devline a > svg:not(:first-child) { margin-inline-start: 6px; }
   .devline .soon-dev a { color: rgba(255,255,255,.55); }
   .devline .soon-dev svg { color: rgba(239,167,121,.6); }
-  .devline em, .dcard em.soon { font-style: normal; font-size: 11px; font-weight: 700; border-radius: 999px; padding: 0 7px; }
+  .devline em, .dcard em.soon, .dsmall em.soon { font-style: normal; font-size: 11px; font-weight: 700; border-radius: 999px; padding: 0 7px; }
   .devline em { color: var(--ink900); background: rgba(239,167,121,.75); }
 
   .dgrid { display: grid; grid-template-columns: 1fr; gap: 16px; }
@@ -209,39 +209,27 @@
   .dcard h3 { margin: 0 0 4px; font-size: 19px; color: #fff; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
   .dcard p { margin: 0; color: rgba(255,255,255,.74); font-size: 15.5px; }
   .dcard p + p { margin-top: 8px; font-size: 14px; color: rgba(255,255,255,.55); }
-  .dcard em.soon { color: var(--ink900); background: var(--copper-soft); }
+  .dcard em.soon, .dsmall em.soon { color: var(--ink900); background: var(--copper-soft); }
   .dsmall { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 16px; }
   .dsmall div { display: grid; grid-template-columns: 40px 1fr; column-gap: 14px; align-items: start; border-radius: 20px; padding: 18px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12); }
   .dsmall svg { width: 40px; height: 40px; grid-row: span 2; color: var(--copper-soft); }
   .dsmall b { color: #fff; font-size: 17px; display: flex; align-items: center; gap: 8px; }
   .dsmall span { color: rgba(255,255,255,.7); font-size: 15px; }
 
-  /* Watch screen, shared by Apple Watch and Wear OS (#121A22, gold #DCBF8C, copper #B5713E). */
-  .wscreen { background: #121A22; color: #fff; text-align: center; overflow: hidden; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", Roboto, "Geeza Pro", sans-serif; }
-  .wscreen .wh { display: flex; justify-content: center; align-items: center; gap: 4px; font-size: 10px; font-weight: 700; letter-spacing: 1.4px; color: rgba(220,191,140,.85); }
-  .wscreen .wh i { width: 12px; height: 12px; border-radius: 50%; box-shadow: -3px 2px 0 0 #DCBF8C; transform: translate(2px,-1px); }
-  .wscreen .wl { font-size: 8px; font-weight: 700; letter-spacing: 1px; color: rgba(220,191,140,.65); margin-top: 6px; }
-  .wscreen .wn { font-family: "New York", Georgia, "Times New Roman", serif; font-size: 24px; font-weight: 600; line-height: 1.15; }
-  html[lang="ar"] .wscreen .wn { font-family: "Geeza Pro", "Noto Naskh Arabic", serif; }
-  html[lang="ar"] .wscreen .wh, html[lang="ar"] .wscreen .wl { letter-spacing: .2px; }
-  .wscreen .wt { font-size: 16px; font-weight: 500; color: #DCBF8C; line-height: 1.3; }
-  .wscreen .wc { font-size: 11px; color: rgba(255,255,255,.45); margin-top: 2px; }
-  .wscreen hr { border: 0; height: 1px; background: rgba(220,191,140,.2); margin: 6px 4px 4px; }
-  .wscreen .wr { display: flex; justify-content: space-between; font-size: 12px; padding: 3px 6px; border-radius: 6px; color: rgba(255,255,255,.7); line-height: 1.25; }
-  .wscreen .wr span:last-child { font-size: 11px; color: rgba(255,255,255,.5); }
-  .wscreen .wr.past span { color: rgba(255,255,255,.3) !important; }
-  .wscreen .wr.next { background: rgba(181,113,62,.18); color: #fff; font-weight: 600; }
-  .wscreen .wr.next span:last-child { color: #DCBF8C; }
-  .aw { position: relative; width: 172px; height: 214px; border-radius: 44px; padding: 9px; background: linear-gradient(145deg, #3a3f44, #16191c); box-shadow: 0 24px 50px rgba(0,0,0,.45); }
+  /* Watch screens are real simulator and emulator shots (img/devices/). */
+  .aw { position: relative; width: 172px; height: 202px; border-radius: 44px; padding: 9px; background: linear-gradient(145deg, #3a3f44, #16191c); box-shadow: 0 24px 50px rgba(0,0,0,.45); }
   .aw::before, .aw::after { content: ""; position: absolute; left: 22px; right: 22px; height: 40px; background: #1d2a2f; z-index: -1; }
   .aw::before { top: -30px; border-radius: 14px 14px 0 0; }
   .aw::after { bottom: -30px; border-radius: 0 0 14px 14px; }
   .aw .crown { position: absolute; right: -6px; top: 46px; width: 7px; height: 30px; border-radius: 3px; background: #4a4f55; }
-  .aw .wscreen { height: 100%; border-radius: 36px; padding: 12px 10px 0; }
+  .aw img { vertical-align: top; width: 100%; height: 100%; object-fit: cover; border-radius: 36px; background: #000; }
   .wo { position: relative; width: 200px; height: 200px; border-radius: 50%; padding: 12px; background: linear-gradient(145deg, #4b5056, #1a1d20); box-shadow: 0 24px 50px rgba(0,0,0,.45); }
   .wo::before { content: ""; position: absolute; right: -5px; top: 74px; width: 8px; height: 26px; border-radius: 3px; background: #555a60; }
-  .wo .wr:not(.next) { display: none; }
-  .wo .wscreen { height: 100%; border-radius: 50%; padding: 22px 26px 0; }
+  .wo img { vertical-align: top; width: 100%; height: 100%; border-radius: 50%; background: #000; }
+  .wpair { display: flex; align-items: center; justify-content: center; }
+  .wpair .wo { width: 176px; height: 176px; padding: 10px; }
+  .wpair .wo.sm { width: 128px; height: 128px; padding: 8px; margin-inline-start: -18px; margin-top: 70px; }
+  .wpair .wo.sm::before { top: 50px; height: 20px; }
 
   /* CarPlay: the Prayer tab's list in dark mode, with the CarPlay status column. */
   .cp { width: 100%; max-width: 340px; aspect-ratio: 16 / 10; border-radius: 18px; padding: 8px; background: #0b0b0c; box-shadow: 0 24px 50px rgba(0,0,0,.45), inset 0 0 0 2px #2b2e31; }
@@ -492,7 +480,7 @@
       <p class="lead"><span data-ar>تطبيق واحد على هاتفك، وعلى ساعتك، وفي سيارتك.</span><span data-en>One app on your phone, on your watch and in your car.</span></p>
       <div class="dgrid">
         <div class="dcard">
-          <div class="stage" aria-hidden="true"><div class="aw"><span class="crown"></span><div class="wscreen"><div class="wh"><i></i><span data-ar>أنيس</span><span data-en>ANEES</span></div><div class="wl"><span data-ar>الصلاة القادمة</span><span data-en>NEXT PRAYER</span></div><div class="wn"><span data-ar>العصر</span><span data-en>Asr</span></div><div class="wt"><span data-ar>٢:٤١ م</span><span data-en>2:41 PM</span></div><div class="wc"><span data-ar>١ ساعة، ١١ دقيقة</span><span data-en>1 hr, 11 min</span></div><hr><div data-ar><div class="wr past"><span>الظهر</span><span>١١:٥٣ ص</span></div><div class="wr next"><span>العصر</span><span>٢:٤١ م</span></div><div class="wr"><span>المغرب</span><span>٥:٠٠ م</span></div></div><div data-en><div class="wr past"><span>Dhuhr</span><span>11:53 AM</span></div><div class="wr next"><span>Asr</span><span>2:41 PM</span></div><div class="wr"><span>Maghrib</span><span>5:00 PM</span></div></div></div></div></div>
+          <div class="stage" aria-hidden="true"><div class="aw"><span class="crown"></span><img data-ar src="img/devices/aw-prayer-ar.webp" alt="" loading="lazy"><img data-en src="img/devices/aw-prayer-en.webp" alt="" loading="lazy"></div></div>
           <h3>Apple Watch</h3>
           <p><span data-ar>الصلاة القادمة مع العدّ التنازلي، ومواقيت اليوم، وبوصلة القبلة. وأضف الصلاة القادمة إلى واجهة ساعتك.</span><span data-en>The next prayer with its countdown, today's times and a Qibla compass. Add the next prayer to your watch face too.</span></p>
           <p><span data-ar>تعمل مع هاتفك iPhone.</span><span data-en>Works with your iPhone.</span></p>
@@ -504,7 +492,7 @@
           <p><span data-ar>عبر هاتفك iPhone.</span><span data-en>Through your iPhone.</span></p>
         </div>
         <div class="dcard">
-          <div class="stage" aria-hidden="true"><div class="wo"><div class="wscreen"><div class="wh"><i></i><span data-ar>أنيس</span><span data-en>ANEES</span></div><div class="wl"><span data-ar>الصلاة القادمة</span><span data-en>NEXT PRAYER</span></div><div class="wn"><span data-ar>العصر</span><span data-en>Asr</span></div><div class="wt"><span data-ar>٢:٤١ م</span><span data-en>2:41 PM</span></div><div class="wc"><span data-ar>١ ساعة، ١١ دقيقة</span><span data-en>1 hr, 11 min</span></div><hr><div data-ar><div class="wr past"><span>الظهر</span><span>١١:٥٣ ص</span></div><div class="wr next"><span>العصر</span><span>٢:٤١ م</span></div><div class="wr"><span>المغرب</span><span>٥:٠٠ م</span></div></div><div data-en><div class="wr past"><span>Dhuhr</span><span>11:53 AM</span></div><div class="wr next"><span>Asr</span><span>2:41 PM</span></div><div class="wr"><span>Maghrib</span><span>5:00 PM</span></div></div></div></div></div>
+          <div class="stage" aria-hidden="true"><div class="wpair"><div class="wo"><img data-ar src="img/devices/wo-face-ar.webp" alt="" loading="lazy"><img data-en src="img/devices/wo-face-en.webp" alt="" loading="lazy"></div><div class="wo sm"><img data-ar src="img/devices/wo-qibla-ar.webp" alt="" loading="lazy"><img data-en src="img/devices/wo-qibla-en.webp" alt="" loading="lazy"></div></div></div>
           <h3>Wear OS <em class="soon" data-play-soon><span data-ar>قريباً</span><span data-en>Soon</span></em></h3>
           <p><span data-ar>مواقيت الصلاة، وبوصلة القبلة، وبطاقة Tile، والصلاة القادمة على واجهة الساعة. تُحسب المواقيت على الساعة نفسها، فيعمل حتى بعيداً عن هاتفك.</span><span data-en>Prayer times, a Qibla compass, a Tile and the next prayer on your watch face. The watch works out the times itself, so it keeps going away from your phone.</span></p>
           <p><span data-ar>Samsung Galaxy Watch4 وأحدث، وPixel Watch، وساعات Wear OS 3 وأحدث.</span><span data-en>Samsung Galaxy Watch4 and newer, Pixel Watch, and other Wear OS 3+ watches.</span></p>
