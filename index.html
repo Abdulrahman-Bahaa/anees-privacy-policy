@@ -1,71 +1,174 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Privacy Policy - ANEES</title>
-<meta name="description" content="Privacy policy for ANEES (أنيس), the offline-first Islamic companion app. No account, no ads.">
+<title>أنيس المسلم: الصلاة والقرآن</title>
+<meta name="description" content="أنيس المسلم: مواقيت الصلاة والأذان، والمصحف كاملاً بصوت ١٢ قارئاً، والقبلة، والأذكار، في تطبيق واحد هادئ. مجاني، بلا حساب ولا إعلانات.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="أنيس المسلم: الصلاة والقرآن">
+<meta property="og:description" content="مواقيت الصلاة، والمصحف كاملاً بالتلاوة، والقبلة، والأذكار. مجاني، بلا حساب ولا إعلانات.">
+<meta property="og:image" content="https://aneesmuslim.com/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-itunes-app" content="app-id=6774663466">
 <meta name="theme-color" content="#072C33">
-<link rel="icon" href="app/img/icon-teal.png">
-<link rel="apple-touch-icon" href="app/img/icon-teal.png">
+<link rel="icon" href="img/icon-teal.png">
+<link rel="apple-touch-icon" href="img/icon-teal.png">
+<link rel="preload" href="fonts/aref-ruqaa-bold.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-  @font-face { font-family: "Aref Ruqaa"; src: url(app/fonts/aref-ruqaa-bold.woff2) format("woff2"); font-weight: 700; font-display: swap; }
-  @font-face { font-family: "Fraunces"; src: url(app/fonts/fraunces-semibold.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+  @font-face { font-family: "Aref Ruqaa"; src: url(fonts/aref-ruqaa-bold.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+  @font-face { font-family: "Fraunces"; src: url(fonts/fraunces-semibold.woff2) format("woff2"); font-weight: 600; font-display: swap; }
 
-  /* Teal Stone, the same palette as the landing page (app/index.html). */
+  /* Teal Stone, the app's default theme from 2.0 (lib/utils/app_palette.dart). */
   :root {
-    --ink900: #072C33; --ink800: #0B3A42; --ink700: #1A4B58; --ink600: #3F6481;
+    --ink900: #072C33; --ink800: #0B3A42; --ink700: #1A4B58; --ink600: #3F6481; --ink400: #93A9BF;
     --copper: #C95E20; --copper-soft: #EFA779; --copper-text: #9C4614;
     --stone: #E2DED3; --surface: #F3F1EB; --line: #D2CDBF;
     --text1: #122629; --text2: #38494C;
     --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "Geeza Pro", Tahoma, Roboto, Arial, sans-serif;
-    --display: "Fraunces", Georgia, serif;
+    --display: "Aref Ruqaa", "Geeza Pro", serif;
   }
-  html[lang="ar"] { --display: "Aref Ruqaa", "Geeza Pro", serif; }
+  html[lang="en"] { --display: "Fraunces", Georgia, serif; }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
   body { margin: 0; background: var(--stone); color: var(--text1); font-family: var(--sans); line-height: 1.7; }
-  a { color: var(--copper-text); }
-  .wrap { width: 100%; max-width: 820px; margin: 0 auto; padding: 0 22px; }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; }
+  .wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 22px; }
 
-  /* Language: English first (App Store reviewers read this page); [data-ar] shows when html[lang=ar]. */
-  [data-ar] { display: none !important; }
-  html[lang="ar"] [data-en] { display: none !important; }
-  html[lang="ar"] [data-ar] { display: revert !important; }
+  /* Language: Arabic first; [data-en] shows when html[lang=en]. */
+  [data-en] { display: none !important; }
+  html[lang="en"] [data-ar] { display: none !important; }
+  html[lang="en"] [data-en] { display: revert !important; }
 
-  /* Header, as the landing page's hero */
-  header { position: relative; color: #fff; padding-bottom: 92px;
+  /* Hero */
+  .hero { position: relative; overflow: hidden; color: #fff;
     background: radial-gradient(120% 80% at 85% 10%, #2B5F72 0%, transparent 55%),
                 linear-gradient(160deg, var(--ink900) 0%, var(--ink800) 45%, var(--ink700) 100%); }
-  header::after { content: ""; position: absolute; inset: auto 0 0 0; height: 4px; background: linear-gradient(90deg, var(--copper-soft) 0 38%, transparent 38%); opacity: .9; }
-  html[dir="rtl"] header::after { background: linear-gradient(270deg, var(--copper-soft) 0 38%, transparent 38%); }
-  nav { display: flex; align-items: center; justify-content: space-between; padding-top: 18px; }
-  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; }
+  .hero::after { content: ""; position: absolute; inset: auto 0 0 0; height: 4px; background: linear-gradient(90deg, var(--copper-soft) 0 38%, transparent 38%); opacity: .9; }
+  html[dir="rtl"] .hero::after { background: linear-gradient(270deg, var(--copper-soft) 0 38%, transparent 38%); }
+  nav { display: flex; align-items: center; justify-content: space-between; padding-top: 18px; padding-bottom: 6px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 700; font-size: 19px; }
   .brand img { width: 34px; height: 34px; border-radius: 9px; }
   .brand b { font-family: var(--display); font-weight: 700; font-size: 22px; }
   .lang { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.2); color: #fff;
     border-radius: 999px; padding: 5px 16px; font: inherit; font-size: 14px; cursor: pointer; }
   .lang:hover { background: rgba(255,255,255,.16); }
-  .eyebrow { display: inline-flex; gap: 8px; align-items: center; font-size: 14px; color: var(--copper-soft); margin-top: 44px;
+  .hero-grid { display: grid; grid-template-columns: 1fr; gap: 36px; align-items: center; padding-top: 28px; padding-bottom: 0; }
+  .pill { display: inline-flex; gap: 8px; align-items: center; font-size: 14px; color: var(--copper-soft);
     background: rgba(239,167,121,.1); border: 1px solid rgba(239,167,121,.28); border-radius: 999px; padding: 4px 14px; }
-  .eyebrow i { width: 6px; height: 6px; border-radius: 50%; background: var(--copper-soft); }
-  h1 { font-family: var(--display); font-weight: 700; font-size: clamp(36px, 8vw, 54px); line-height: 1.1; letter-spacing: -.5px; margin: 16px 0 10px; }
-  html[lang="ar"] h1 { line-height: 1.35; letter-spacing: 0; }
-  .updated { color: rgba(255,255,255,.7); font-size: 15px; margin: 0; }
+  .pill i { width: 6px; height: 6px; border-radius: 50%; background: var(--copper-soft); }
+  h1 { font-family: var(--display); font-weight: 700; font-size: clamp(38px, 9vw, 62px); line-height: 1.35; margin: 16px 0 12px; }
+  html[lang="en"] h1 { line-height: 1.1; letter-spacing: -.5px; font-size: clamp(36px, 8vw, 54px); }
+  .hero p.sub { font-size: 18px; color: rgba(255,255,255,.78); margin: 0 0 26px; max-width: 34em; }
 
-  /* The policy, on a card that overlaps the header */
-  main { margin-top: -60px; position: relative; padding-bottom: 56px; }
-  .doc { background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: 30px 26px 34px;
-    box-shadow: 0 20px 44px rgba(7,44,51,.12); }
-  .intro { font-size: 18px; color: var(--text2); margin: 0 0 6px; }
-  h2 { font-family: var(--display); font-weight: 700; font-size: clamp(23px, 4.6vw, 28px); line-height: 1.25; color: var(--ink900);
-    margin: 34px 0 8px; padding-top: 28px; border-top: 1px solid var(--line); }
-  html[lang="ar"] h2 { line-height: 1.5; }
-  p { margin: 0 0 12px; color: var(--text2); font-size: 16.5px; }
-  ul { list-style: none; padding: 0; margin: 4px 0 14px; }
-  li { position: relative; padding-inline-start: 28px; margin-bottom: 8px; color: var(--text2); font-size: 16.5px; }
-  li::before { content: ""; position: absolute; inset-inline-start: 2px; top: .62em; width: 10px; height: 10px;
+  .stores { display: flex; flex-wrap: wrap; gap: 12px; }
+  .store { display: inline-flex; align-items: center; gap: 12px; min-width: 214px; padding: 10px 20px 10px 18px;
+    border-radius: 14px; text-decoration: none; color: #fff; background: #000; border: 1px solid rgba(255,255,255,.28);
+    transition: transform .15s ease, box-shadow .15s ease; }
+  .store:hover { transform: translateY(-1px); box-shadow: 0 8px 22px rgba(0,0,0,.25); }
+  .store svg { width: 26px; height: 26px; flex: none; }
+  .store span { display: flex; flex-direction: column; line-height: 1.25; text-align: start; }
+  .store small { font-size: 12px; opacity: .8; }
+  .store strong { font-size: 19px; font-weight: 600; }
+  .store.soon { background: transparent; border-style: dashed; cursor: default; }
+  .store.soon:hover { transform: none; box-shadow: none; }
+  .store.soon strong { opacity: .75; }
+  .store .tag { font-size: 11px; font-weight: 700; color: var(--ink900); background: var(--copper-soft); border-radius: 999px; padding: 1px 8px; align-self: flex-start; margin-top: 2px; }
+  .note { font-size: 14px; color: rgba(255,255,255,.62); margin: 14px 0 0; }
+  .light .note { color: var(--text2); }
+
+  /* Phone */
+  .visual { position: relative; display: flex; justify-content: center; padding-bottom: 0; }
+  .phone { position: relative; width: min(270px, 70vw); aspect-ratio: 1179 / 2556; border-radius: 46px; padding: 11px;
+    background: #0a0f10; box-shadow: 0 40px 80px rgba(0,0,0,.45), inset 0 0 0 2px #2a3335; margin-bottom: -38%; }
+  .screen { position: relative; height: 100%; border-radius: 36px; overflow: hidden; background: url(img/wp-mihrab_teal.jpg) center / cover; }
+  .island { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); width: 30%; height: 24px; border-radius: 14px; background: #000; }
+  .clock { position: absolute; top: 9%; inset-inline: 0; text-align: center; color: #fff; direction: ltr; }
+  .clock small { display: block; font-size: 13px; font-weight: 600; opacity: .9; }
+  .clock b { display: block; font-size: 64px; font-weight: 700; line-height: 1; letter-spacing: -1px; }
+  .clock img { width: 72%; margin: 12px auto 0; border-radius: 14px; opacity: .92; }
+  .float { position: absolute; width: min(260px, 66vw); bottom: 34px; right: 0; border-radius: 20px;
+    box-shadow: 0 24px 50px rgba(0,0,0,.4); transform: rotate(3deg); }
+  html[dir="ltr"] .float { right: auto; left: 0; transform: rotate(-3deg); }
+
+  /* Sections */
+  section { padding: 84px 0; }
+  h2 { font-family: var(--display); font-weight: 700; font-size: clamp(30px, 6vw, 42px); line-height: 1.35; margin: 0 0 10px; color: var(--ink900); }
+  html[lang="en"] h2 { line-height: 1.15; letter-spacing: -.3px; }
+  .lead { font-size: 18px; color: var(--text2); margin: 0 0 34px; max-width: 36em; }
+  .eyebrow { color: var(--copper-text); font-weight: 700; font-size: 14px; letter-spacing: .3px; margin-bottom: 6px; }
+
+
+  .screens { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 22px 18px; margin: 0 -22px; scrollbar-width: none; }
+  .screens::-webkit-scrollbar { display: none; }
+  .screens figure { flex: none; width: 200px; margin: 0; scroll-snap-align: center; }
+  .screens img { width: 100%; aspect-ratio: 640 / 1391; border-radius: 26px; border: 5px solid #0a0f10; box-shadow: 0 16px 34px rgba(7,44,51,.22); background: #fff; }
+  .screens figcaption { text-align: center; font-weight: 600; color: var(--ink900); margin-top: 10px; font-size: 15px; }
+  .more { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+  .more span.chip { display: inline-flex; align-items: center; gap: 8px; background: var(--surface); border: 1px solid var(--line);
+    border-radius: 999px; padding: 7px 16px; font-size: 15px; color: var(--ink900); font-weight: 600; }
+  .more span.chip::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--copper); }
+  .wgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; margin-top: 8px; }
+  .wgrid img { width: 100%; filter: drop-shadow(0 12px 24px rgba(7,44,51,.16)); }
+  .wgrid .w-large, .wgrid .w-med { grid-column: 1 / -1; }
+  .wrow { display: grid; grid-template-columns: 1fr; gap: 18px; margin-top: 40px; }
+  .wrow h3 { margin: 0 0 6px; font-size: 19px; color: var(--ink900); }
+  .wrow p { margin: 0 0 16px; color: var(--text2); }
+  .lockcard, .stylecard { background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: 22px; }
+  .lockshot { position: relative; display: flex; justify-content: center; margin-top: 14px; padding-bottom: 8px; }
+  .lockshot img.zoom { position: absolute; bottom: 64px; left: 50%; transform: translateX(-50%); width: min(380px, 84vw); aspect-ratio: auto; border: 0; border-radius: 16px; box-shadow: 0 18px 40px rgba(7,44,51,.35); }
+  .lockshot img { width: min(250px, 66vw); aspect-ratio: 1320 / 2868; border-radius: 34px; border: 6px solid #0a0f10; box-shadow: 0 18px 40px rgba(7,44,51,.25); }
+  .wstyles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .wstyles figure { margin: 0; }
+  .wstyles img { width: 100%; filter: drop-shadow(0 10px 20px rgba(7,44,51,.18)); }
+  .wstyles figcaption { text-align: center; font-size: 14px; font-weight: 600; color: var(--text2); margin-top: 6px; }
+  .dark-screens figcaption { color: #fff !important; }
+  @media (min-width: 940px) { .screens.dark-screens figure { width: 240px; } .screens.dark-screens { gap: 28px; } }
+  .dark-screens img { border-color: #000; box-shadow: 0 20px 44px rgba(0,0,0,.4); }
+  .inline-ticks { display: flex; flex-wrap: wrap; gap: 6px 28px; justify-content: center; margin-top: 18px; }
+  .dark .ticks li { color: rgba(255,255,255,.8); }
+  .solo { display: flex; justify-content: center; }
+  .solo img { width: min(280px, 70vw); aspect-ratio: 640 / 1391; object-fit: cover; border-radius: 30px; border: 6px solid #0a0f10; box-shadow: 0 20px 44px rgba(7,44,51,.25); }
+  .split { display: grid; grid-template-columns: 1fr; gap: 40px; align-items: center; }
+  .widgets { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .widgets .wide { grid-column: 1 / -1; }
+  .widgets img { border-radius: 22px; box-shadow: 0 14px 34px rgba(7,44,51,.16); width: 100%; }
+  .widgets .lock { grid-column: 1 / -1; background: #1b2530; border-radius: 22px; padding: 16px; }
+  .widgets .lock img { box-shadow: none; border-radius: 12px; max-width: 280px; margin: 0 auto; }
+  ul.ticks { list-style: none; padding: 0; margin: 0; }
+  ul.ticks li { position: relative; padding-inline-start: 28px; margin-bottom: 10px; color: var(--text2); font-size: 16.5px; }
+  ul.ticks li::before { content: ""; position: absolute; inset-inline-start: 2px; top: .62em; width: 10px; height: 10px;
     border-radius: 50%; background: var(--copper-soft); box-shadow: 0 0 0 4px rgba(239,167,121,.22); }
+
+  .dark { background: var(--ink900); color: #fff; }
+  .dark h2 { color: #fff; }
+  .dark .lead { color: rgba(255,255,255,.72); }
+  .dark .eyebrow { color: var(--copper-soft); }
+  .share { display: flex; gap: 16px; align-items: flex-end; justify-content: center; }
+  .share img { border-radius: 18px; box-shadow: 0 24px 50px rgba(0,0,0,.4); }
+  .share .sq { width: 58%; }
+  .share .st { width: 34%; }
+
+  .strip { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 6px 22px 18px; margin: 0 -22px;
+    scrollbar-width: none; }
+  .strip::-webkit-scrollbar { display: none; }
+  .strip img { flex: none; width: 168px; aspect-ratio: 1179 / 2556; object-fit: cover; border-radius: 24px; scroll-snap-align: center;
+    box-shadow: 0 14px 30px rgba(7,44,51,.22); border: 4px solid #0a0f10; }
+
+  .promise { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 28px; }
+  .promise div { border-radius: 20px; padding: 20px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12); }
+  .promise b { display: block; font-size: 18px; margin-bottom: 2px; color: var(--copper-soft); }
+  .promise span { color: rgba(255,255,255,.75); font-size: 15.5px; }
+
+  .cta { text-align: center; }
+  .cta img.big { width: 96px; height: 96px; border-radius: 24px; margin: 0 auto 18px; box-shadow: 0 16px 34px rgba(7,44,51,.3); }
+  .cta .stores { justify-content: center; }
+  .light .store { background: #000; }
+  .light .store.soon { background: transparent; color: var(--ink900); border-color: var(--ink600); }
+  .light .store.soon .tag { background: var(--ink900); color: #fff; }
 
   footer { border-top: 1px solid var(--line); padding: 26px 0 40px; color: var(--text2); font-size: 14px; }
   footer .wrap { display: flex; flex-wrap: wrap; gap: 14px 22px; justify-content: space-between; align-items: center; }
@@ -79,205 +182,411 @@
   footer a.mail { display: inline-flex; align-items: center; gap: 7px; }
   footer a.mail svg { width: 17px; height: 17px; flex: none; color: var(--copper-text); }
   footer nav { padding: 0; gap: 18px; justify-content: flex-start; }
-  footer a { color: inherit; }
 
-  @media (min-width: 640px) { .doc { padding: 42px 48px 46px; } }
+  /* Supported devices: a line in the hero, and a section with the watch, car and Wear OS screens.
+     The watch and car screens are drawn here from the native code's own layout and colours
+     (ios/ANEESWatch/PrayerTimesView.swift, android/wear/.../PrayerTimesScreen.kt,
+     ios/Runner/CarPlaySceneDelegate.swift), so they stay sharp and switch language with the page. */
+  .devline { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 14px; padding: 0; margin: -8px 0 24px; font-size: 14px; }
+  .devline a { display: inline-flex; align-items: center; gap: 6px; color: rgba(255,255,255,.82); text-decoration: none; }
+  .devline a:hover { color: #fff; }
+  .devline svg { width: 17px; height: 17px; flex: none; color: var(--copper-soft); }
+  .devline svg + svg, .devline a > svg:not(:first-child) { margin-inline-start: 6px; }
+  .devline .soon-dev a { color: rgba(255,255,255,.55); }
+  .devline .soon-dev svg { color: rgba(239,167,121,.6); }
+  .devline em, .dcard em.soon, .dsmall em.soon { font-style: normal; font-size: 11px; font-weight: 700; border-radius: 999px; padding: 0 7px; }
+  .devline em { color: var(--ink900); background: rgba(239,167,121,.75); }
+
+  .dgrid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  .dcard { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12); border-radius: 24px; padding: 24px 22px 22px; display: flex; flex-direction: column; }
+  .dcard .stage { display: grid; place-items: center; min-height: 236px; margin-bottom: 18px; }
+  .dcard h3 { margin: 0 0 4px; font-size: 19px; color: #fff; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .dcard p { margin: 0; color: rgba(255,255,255,.74); font-size: 15.5px; }
+  .dcard p + p { margin-top: 8px; font-size: 14px; color: rgba(255,255,255,.55); }
+  .dcard em.soon, .dsmall em.soon { color: var(--ink900); background: var(--copper-soft); }
+  .dsmall { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 16px; }
+  .dsmall div { display: grid; grid-template-columns: 40px 1fr; column-gap: 14px; align-items: start; border-radius: 20px; padding: 18px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12); }
+  .dsmall svg { width: 40px; height: 40px; grid-row: span 2; color: var(--copper-soft); }
+  .dsmall b { color: #fff; font-size: 17px; display: flex; align-items: center; gap: 8px; }
+  .dsmall span { color: rgba(255,255,255,.7); font-size: 15px; }
+
+  /* Watch screens are real simulator and emulator shots (img/devices/). */
+  .aw { position: relative; width: 172px; height: 202px; border-radius: 44px; padding: 9px; background: linear-gradient(145deg, #3a3f44, #16191c); box-shadow: 0 24px 50px rgba(0,0,0,.45); }
+  .aw::before, .aw::after { content: ""; position: absolute; left: 22px; right: 22px; height: 40px; background: #1d2a2f; z-index: -1; }
+  .aw::before { top: -30px; border-radius: 14px 14px 0 0; }
+  .aw::after { bottom: -30px; border-radius: 0 0 14px 14px; }
+  .aw .crown { position: absolute; right: -6px; top: 46px; width: 7px; height: 30px; border-radius: 3px; background: #4a4f55; }
+  .aw img { vertical-align: top; width: 100%; height: 100%; object-fit: cover; border-radius: 36px; background: #000; }
+  .wo { position: relative; width: 200px; height: 200px; border-radius: 50%; padding: 12px; background: linear-gradient(145deg, #4b5056, #1a1d20); box-shadow: 0 24px 50px rgba(0,0,0,.45); }
+  .wo::before { content: ""; position: absolute; right: -5px; top: 74px; width: 8px; height: 26px; border-radius: 3px; background: #555a60; }
+  .wo img { vertical-align: top; width: 100%; height: 100%; border-radius: 50%; background: #000; }
+  .wpair { display: flex; align-items: center; justify-content: center; }
+  .wpair .wo { width: 176px; height: 176px; padding: 10px; }
+  .wpair .wo.sm { width: 128px; height: 128px; padding: 8px; margin-inline-start: -18px; margin-top: 70px; }
+  .wpair .wo.sm::before { top: 50px; height: 20px; }
+
+  /* CarPlay: the Prayer tab's list in dark mode, with the CarPlay status column. */
+  .cp { width: 100%; max-width: 340px; aspect-ratio: 16 / 10; border-radius: 18px; padding: 8px; background: #0b0b0c; box-shadow: 0 24px 50px rgba(0,0,0,.45), inset 0 0 0 2px #2b2e31; }
+  .cp .cs { height: 100%; border-radius: 11px; overflow: hidden; display: grid; grid-template-columns: 40px 1fr; background: #000; color: #fff; direction: ltr; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", Roboto, "Geeza Pro", sans-serif; }
+  .cp .dock { background: #151517; display: flex; flex-direction: column; align-items: center; gap: 9px; padding: 8px 0; font-size: 9.5px; font-weight: 600; }
+  .cp .dock i { width: 22px; height: 22px; border-radius: 6px; background: #2c2c2e; display: block; }
+  .cp .dock i.me { background: linear-gradient(145deg, #1A4B58, #072C33); box-shadow: inset 0 0 0 1px rgba(239,167,121,.6); }
+  .cp .main { display: flex; flex-direction: column; min-width: 0; }
+  html[lang="ar"] .cp .main { direction: rtl; }
+  .cp .list { flex: 1; min-height: 0; padding: 6px 10px 0; overflow: hidden; }
+  .cp .sh { font-size: 10px; font-weight: 700; color: #fff; margin-top: 2px; }
+  .cp .sh small { display: block; font-size: 8.5px; font-weight: 500; color: #8e8e93; }
+  .cp .row { display: grid; grid-template-columns: 18px 1fr; column-gap: 8px; align-items: center; padding: 4px 0; border-bottom: 1px solid #1f1f22; }
+  .cp .row svg { width: 15px; height: 15px; color: #fff; }
+  .cp .row b { font-size: 10.5px; font-weight: 600; display: block; line-height: 1.25; }
+  .cp .row small { font-size: 8.5px; color: #8e8e93; display: block; line-height: 1.25; }
+  .cp .bar { height: 3px; border-radius: 2px; background: #3a3a3c; margin-top: 3px; overflow: hidden; }
+  .cp .bar i { display: block; height: 100%; width: 72%; background: #0a84ff; }
+  .cp .tabs { display: flex; justify-content: center; gap: 34px; padding: 4px 0 5px; background: #111113; border-top: 1px solid #1f1f22; font-size: 8.5px; color: #8e8e93; }
+  .cp .tabs span { display: flex; flex-direction: column; align-items: center; gap: 1px; }
+  .cp .tabs svg { width: 13px; height: 13px; }
+  .cp .tabs .on { color: #0a84ff; }
+
+  /* CarPlay: three screens (Prayer, Quran, Now Playing) that take turns, 4 s each. */
+  .cpx { width: 100%; max-width: 340px; }
+  .cpx .cp { position: relative; max-width: none; }
+  .cpx .cs { position: absolute; inset: 8px; height: auto; grid-template-rows: minmax(0, 1fr); opacity: 0; animation: cpturn 12s infinite; }
+  .cpx .s2 { animation-delay: 4s; }
+  .cpx .s3 { animation-delay: 8s; }
+  @keyframes cpturn { 0%, 30% { opacity: 1; } 33.4%, 97% { opacity: 0; } 100% { opacity: 1; } }
+  .cpcap { display: flex; justify-content: center; gap: 14px; margin-top: 10px; font-size: 12.5px; color: rgba(255,255,255,.45); }
+  .cpcap > span { animation: cpcap 12s infinite; }
+  .cpcap .c2 { animation-delay: 4s; }
+  .cpcap .c3 { animation-delay: 8s; }
+  @keyframes cpcap { 0%, 30% { color: var(--copper-soft); } 33.4%, 97% { color: rgba(255,255,255,.45); } 100% { color: var(--copper-soft); } }
+  @media (prefers-reduced-motion: reduce) {
+    .cpx .cs, .cpcap > span { animation: none; }
+    .cpx .s1 { opacity: 1; }
+    .cpcap .c1 { color: var(--copper-soft); }
+  }
+  .cp .row { position: relative; }
+  .cp .row .eq { position: absolute; inset-inline-end: 14px; top: 50%; transform: translateY(-50%); display: flex; gap: 1.5px; align-items: flex-end; height: 10px; }
+  .cp .row .eq i { width: 2px; background: #0a84ff; border-radius: 1px; height: 60%; }
+  .cp .row .eq i:nth-child(2) { height: 100%; }
+  .cp .row .eq i:nth-child(3) { height: 40%; }
+  .cp .row .chev { position: absolute; inset-inline-end: 2px; top: 50%; width: 6px; height: 6px; border-top: 1.5px solid #636366; border-right: 1.5px solid #636366; transform: translateY(-50%) rotate(45deg); }
+  html[lang="ar"] .cp .row .chev { transform: translateY(-50%) rotate(-135deg); }
+  .cp .np { flex: 1; display: grid; grid-template-columns: 44% 1fr; gap: 12px; align-items: center; padding: 10px 12px 10px 10px; }
+  .cp .art { position: relative; aspect-ratio: 1; border-radius: 6px; overflow: hidden; background: linear-gradient(#2A3A47, #121A22); direction: rtl; font-family: Mishafi, "Geeza Pro", "Noto Naskh Arabic", serif; text-align: center; }
+  .cp .art .f1 { position: absolute; inset: 5%; border: 1.5px solid #B5713E; border-radius: 6%; }
+  .cp .art .f2 { position: absolute; inset: 7.3%; border: .6px solid rgba(220,180,140,.45); border-radius: 4%; }
+  .cp .art .lbl { position: absolute; top: 18%; inset-inline: 0; font-size: 11px; color: #DCB48C; line-height: 1; }
+  .cp .art .nm { position: absolute; top: 34%; inset-inline: 0; font-size: 30px; color: #F6F1EA; line-height: 1.1; }
+  .cp .art .rule { position: absolute; top: 74%; left: 44%; width: 12%; height: 1.5px; background: #B5713E; border-radius: 1px; }
+  .cp .art .ap { position: absolute; top: 79%; inset-inline: 0; font-size: 8.5px; color: #93A6B5; line-height: 1; }
+  .cp .npr { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+  .cp .npr b { font-size: 11.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cp .npr > span { font-size: 9.5px; color: #ebebf5; opacity: .75; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cp .npr small { font-size: 8.5px; color: #8e8e93; }
+  .cp .prog { height: 3px; border-radius: 2px; background: #3a3a3c; margin-top: 8px; overflow: hidden; }
+  .cp .prog i { display: block; height: 100%; width: 29%; background: #fff; }
+  .cp .times { display: flex; justify-content: space-between; font-size: 7.5px; color: #8e8e93; margin-top: 2px; direction: ltr; }
+  .cp .ctl { display: flex; justify-content: space-around; align-items: center; margin-top: 4px; direction: ltr; }
+  .cp .ctl svg { width: 15px; height: 15px; color: #fff; }
+  .cp .ctl svg.big { width: 22px; height: 22px; }
+  .cp .rep { display: flex; justify-content: center; margin-top: 4px; }
+  .cp .rep svg { width: 12px; height: 12px; color: #0a84ff; }
+
+  /* The visitor's own store comes first. */
+  .stores .mine { order: -1; }
+
+  @media (min-width: 640px) {
+    .promise { grid-template-columns: repeat(3, 1fr); }
+    .strip img { width: 200px; }
+    .dsmall { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (min-width: 940px) {
+    .hero-grid { grid-template-columns: 1.1fr .9fr; padding-top: 40px; }
+    .visual { padding-top: 10px; }
+    .phone { width: 300px; margin-bottom: -150px; }
+    .float { width: 290px; bottom: 60px; }
+    html[dir="rtl"] .float { right: auto; left: 0; }
+    html[dir="ltr"] .float { left: auto; right: 0; }
+    .split { grid-template-columns: 1fr 1fr; gap: 64px; }
+    .wrow { grid-template-columns: 1fr 1fr; }
+    .wgrid { grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .wgrid .w-large { grid-column: 1 / 3; grid-row: 1 / 3; }
+    .wgrid .w-med { grid-column: 3 / 5; grid-row: 2; }
+    .wstyles { grid-template-columns: repeat(4, 1fr); }
+    .dgrid { grid-template-columns: repeat(3, 1fr); }
+    .split.flip > :first-child { order: 2; }
+    .strip { justify-content: center; overflow: visible; margin: 0; padding: 6px 0 18px; }
+    .strip img { width: 160px; }
+    .screens { justify-content: center; overflow: visible; margin: 0; padding: 4px 0 18px; gap: 22px; }
+    .screens figure { width: 196px; }
+    .strip img:nth-child(odd) { transform: translateY(18px); }
+  }
+  @media (prefers-reduced-motion: reduce) { .store { transition: none; } }
 </style>
 </head>
 <body>
 
-<header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="d-iphone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.6"/><path d="M11 18.6h2"/></symbol>
+    <symbol id="d-ipad" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2.4"/><path d="M11 18.2h2"/></symbol>
+    <symbol id="d-watch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="6" width="11" height="12" rx="3.2"/><path d="M9 6l.6-3.4h4.8L15 6M9 18l.6 3.4h4.8L15 18M17.5 10.5h1"/></symbol>
+    <symbol id="d-car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16v-3.6l2.1-5A2.2 2.2 0 0 1 8.1 6h7.8a2.2 2.2 0 0 1 2 1.4l2.1 5V16"/><path d="M3.5 12.4h17V16a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1z"/><path d="M6 17v2h2.4v-2M15.6 17v2H18v-2"/><circle cx="7.4" cy="14.6" r=".6" fill="currentColor"/><circle cx="16.6" cy="14.6" r=".6" fill="currentColor"/></symbol>
+    <symbol id="d-android" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 17.5v-4a6.5 6.5 0 0 1 13 0v4z"/><path d="M8.3 8.6 6.6 5.8M15.7 8.6l1.7-2.8"/><circle cx="9.6" cy="13" r=".7" fill="currentColor"/><circle cx="14.4" cy="13" r=".7" fill="currentColor"/></symbol>
+    <symbol id="d-wear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="6"/><path d="M9.2 6.7 9.8 2.6h4.4l.6 4.1M9.2 17.3l.6 4.1h4.4l.6-4.1M18 12h.8"/></symbol>
+    <symbol id="cp-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol>
+    <symbol id="cp-moon" viewBox="0 0 24 24" fill="currentColor"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></symbol>
+    <symbol id="cp-rise" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 16a5 5 0 0 1 10 0M3 19h18M12 4v5M9.5 6.5 12 4l2.5 2.5M4.8 11.8l1.4 1.4M19.2 11.8l-1.4 1.4"/></symbol>
+    <symbol id="cp-book" viewBox="0 0 24 24" fill="currentColor"><path d="M7 2.5h11a1.5 1.5 0 0 1 1.5 1.5v15a1.5 1.5 0 0 1-1.5 1.5H7A2.5 2.5 0 0 1 4.5 18V5A2.5 2.5 0 0 1 7 2.5z"/><path d="M8 2.5v18" stroke="#000" stroke-width="1.2" opacity=".35"/></symbol>
+    <symbol id="cp-wave" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/></symbol>
+    <symbol id="cp-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></symbol>
+    <symbol id="cp-prev" viewBox="0 0 24 24" fill="currentColor"><path d="M11 6v12L3 12zM20 6v12l-8-6z"/></symbol>
+    <symbol id="cp-next" viewBox="0 0 24 24" fill="currentColor"><path d="M4 6v12l8-6zM13 6v12l8-6z"/></symbol>
+    <symbol id="cp-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></symbol>
+    <symbol id="cp-repeat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l3 3-3 3M4 11V9a4 4 0 0 1 4-4h12M7 22l-3-3 3-3M20 13v2a4 4 0 0 1-4 4H4"/></symbol>
+  </defs>
+</svg>
+
+<header class="hero">
   <div class="wrap">
     <nav>
-      <a class="brand" href="app/" data-landing><img src="app/img/icon-teal.png" alt=""><b><span data-en>Anees</span><span data-ar>أنيس المسلم</span></b></a>
-      <button class="lang" id="lang" type="button" lang="ar">العربية</button>
+      <a class="brand" href="./"><img src="img/icon-teal.png" alt=""><b><span data-ar>أنيس المسلم</span><span data-en>Anees</span></b></a>
+      <button class="lang" id="lang" type="button" lang="en">English</button>
     </nav>
-    <span class="eyebrow"><i></i><span data-en>No account · No ads</span><span data-ar>بلا حساب · بلا إعلانات</span></span>
-    <h1><span data-en>Privacy Policy for ANEES</span><span data-ar>سياسة الخصوصية لتطبيق أنيس</span></h1>
-    <p class="updated"><span data-en>Last updated: December 13, 2026</span><span data-ar>آخر تحديث: ١٣ ديسمبر ٢٠٢٦</span></p>
+    <div class="hero-grid">
+      <div>
+        <span class="pill"><i></i><span data-ar>مجاني · بلا حساب · بلا إعلانات</span><span data-en>Free · No account · No ads</span></span>
+        <h1><span data-ar>رفيقك اليومي للصلاة والقرآن</span><span data-en>Your daily companion for prayer and Quran</span></h1>
+        <p class="sub">
+          <span data-ar>مواقيت الصلاة والأذان، والمصحف كاملاً بصوت ١٢ قارئاً، والقبلة، والأذكار، في تطبيق واحد هادئ.</span>
+          <span data-en>Prayer times and adhan, the full mushaf with 12 reciters, Qibla and azkar, in one calm app.</span>
+        </p>
+        <ul class="devline" aria-label="Devices">
+          <li><a href="#devices"><svg><use href="#d-iphone"/></svg>iPhone</a></li>
+          <li><a href="#devices"><svg><use href="#d-ipad"/></svg>iPad</a></li>
+          <li><a href="#devices"><svg><use href="#d-watch"/></svg>Apple Watch</a></li>
+          <li><a href="#devices"><svg><use href="#d-car"/></svg>CarPlay</a></li>
+          <li class="soon-dev" data-play-soon-item><a href="#devices"><svg><use href="#d-android"/></svg>Android<svg><use href="#d-wear"/></svg>Wear OS<em data-play-soon><span data-ar>قريباً</span><span data-en>soon</span></em></a></li>
+        </ul>
+        <div class="stores" data-stores></div>
+        <p class="note" data-play-note>
+          <span data-ar>متاح الآن على iPhone وiPad، وقريباً على Android.</span>
+          <span data-en>Out now on iPhone and iPad, coming soon to Android.</span>
+        </p>
+      </div>
+      <div class="visual" aria-hidden="true">
+        <div class="phone">
+          <div class="screen">
+            <div class="island"></div>
+            <div class="clock">
+              <small data-ar>السبت ١٢ ديسمبر</small><small data-en>Saturday 12 December</small>
+              <b>9:41</b>
+              <img data-ar src="img/lock-rect-ar.jpg" alt=""><img data-en src="img/lock-rect-en.jpg" alt="">
+            </div>
+          </div>
+        </div>
+        <img class="float" data-ar src="img/widget-prayer-ar.webp" alt="">
+        <img class="float" data-en src="img/widget-prayer-en.webp" alt="">
+      </div>
+    </div>
   </div>
 </header>
 
 <main>
-  <div class="wrap">
-    <article class="doc">
-
-      <!-- English: the policy as published. Keep the Arabic below in step with any change here. -->
-      <div data-en lang="en">
-        <p class="intro">
-          ANEES (أنيس) is an offline-first Islamic companion app for prayer times,
-          Qibla direction, Quran reading and audio, bookmarks, notes, and reading
-          goals. This page explains what data the app uses and how.
-        </p>
-
-        <h2>No Account, No Personal Data Collection</h2>
-        <p>
-          ANEES does not require you to create an account and does not collect your
-          name, email address, or any other personal identifiers. All of your
-          bookmarks, highlights, notes, reading progress, and settings are stored
-          locally on your device and are never transmitted to us or to any third
-          party.
-        </p>
-
-        <h2>Location</h2>
-        <p>
-          If you grant location access, ANEES uses your device's location to:
-        </p>
-        <ul>
-          <li>Calculate accurate prayer times for your area.</li>
-          <li>Determine the direction of the Qibla.</li>
-          <li>Schedule timely prayer notifications.</li>
-        </ul>
-        <p>
-          Prayer times and the Qibla direction are calculated on your device. Your
-          coordinates are never sent to us. To show the name of your city, the app
-          uses your phone's built-in place lookup (Apple's on iPhone, Google's on
-          Android), which sends the coordinates to that provider under its own
-          privacy policy. Location data is not stored on any server we operate,
-          sold, or shared with advertisers.
-        </p>
-
-        <h2>Quran Text, Pages and Audio</h2>
-        <p>
-          The Quran text comes with the app. When you download the mushaf pages or
-          play a recitation, the app fetches files from public Quran sources:
-          Quran.com and Quran Foundation (through a small relay we run on Cloudflare
-          that adds no data about you), quran.app, EveryAyah.com, QuranicAudio.com
-          and mp3quran.net. These requests include standard technical information
-          (such as your IP address) that is part of any internet request, but ANEES
-          does not attach any personal identifiers to them.
-        </p>
-
-        <h2>Notifications</h2>
-        <p>
-          Prayer time and reading reminder notifications are scheduled and
-          delivered entirely on your device using local notifications. No
-          notification content is sent to or from a remote server.
-        </p>
-
-        <h2>Photos and Wallpapers</h2>
-        <p>
-          On iPhone, if you save a wallpaper from ANEES, the app asks for permission
-          to add photos. It uses that permission only to save the image you chose to
-          your photo library. ANEES cannot see, read, or upload your photos. On
-          Android, ANEES sets the wallpaper you chose directly and does not access
-          your photos.
-        </p>
-
-        <h2>No Analytics, Advertising, or Tracking</h2>
-        <p>
-          ANEES does not include any analytics, advertising, or tracking SDKs. We
-          do not collect, sell, or share your personal data with third parties.
-        </p>
-
-        <h2>Children's Privacy</h2>
-        <p>
-          ANEES does not knowingly collect personal information from children. The
-          app is suitable for all ages and contains no user-generated content
-          shared with others.
-        </p>
-
-        <h2>Changes to This Policy</h2>
-        <p>
-          We may update this privacy policy from time to time. Any changes will be
-          posted on this page with an updated revision date.
-        </p>
-
-        <h2>Contact</h2>
-        <p>
-          If you have any questions about this privacy policy, please contact us at
-          <a href="mailto:anees.muslim.app@gmail.com">anees.muslim.app@gmail.com</a>.
-        </p>
+  <section class="first">
+    <div class="wrap">
+      <div class="eyebrow"><span data-ar>كل ما تحتاجه</span><span data-en>Everything you need</span></div>
+      <h2><span data-ar>صلاتك وقرآنك وأذكارك في مكان واحد</span><span data-en>Your prayer, Quran and azkar in one place</span></h2>
+      <p class="lead"><span data-ar>افتحه وابدأ مباشرة. لا تسجيل، ولا إعلانات بين صلاة وأخرى.</span><span data-en>Open it and start. No sign-up, and no ads between one prayer and the next.</span></p>
+      <div class="screens">
+        <figure><img data-ar src="shots/ar_home.webp" alt="الرئيسية" loading="lazy"><img data-en src="shots/en_home.webp" alt="Home" loading="lazy"><figcaption><span data-ar>الرئيسية</span><span data-en>Home</span></figcaption></figure>
+        <figure><img data-ar src="shots/ar_prayer_home.webp" alt="الصلاة" loading="lazy"><img data-en src="shots/en_prayer_home.webp" alt="Prayer" loading="lazy"><figcaption><span data-ar>الصلاة</span><span data-en>Prayer</span></figcaption></figure>
+        <figure><img data-ar src="shots/ar_quran_home.webp" alt="القرآن" loading="lazy"><img data-en src="shots/en_quran_home.webp" alt="Quran" loading="lazy"><figcaption><span data-ar>القرآن</span><span data-en>Quran</span></figcaption></figure>
+        <figure><img data-ar src="shots/ar_azkar.webp" alt="الأذكار" loading="lazy"><img data-en src="shots/en_azkar.webp" alt="Azkar" loading="lazy"><figcaption><span data-ar>الأذكار</span><span data-en>Azkar</span></figcaption></figure>
+        <figure><img data-ar src="shots/ar_qibla.webp" alt="القبلة" loading="lazy"><img data-en src="shots/en_qibla.webp" alt="Qibla" loading="lazy"><figcaption><span data-ar>القبلة</span><span data-en>Qibla</span></figcaption></figure>
       </div>
-
-      <!-- Arabic: a translation of the English above, sentence by sentence. -->
-      <div data-ar lang="ar" dir="rtl">
-        <p class="intro">
-          أنيس (ANEES) تطبيق إسلامي يعمل دون اتصال بالإنترنت، لمواقيت الصلاة، واتجاه
-          القبلة، وقراءة القرآن والاستماع إليه، والعلامات، والملاحظات، وأهداف القراءة.
-          توضّح هذه الصفحة البيانات التي يستخدمها التطبيق وكيف يستخدمها.
-        </p>
-
-        <h2>بلا حساب، ولا جمع لبيانات شخصية</h2>
-        <p>
-          لا يطلب منك أنيس إنشاء حساب، ولا يجمع اسمك أو بريدك الإلكتروني أو أي معرّفات
-          شخصية أخرى. تُحفظ جميع علاماتك وتظليلاتك وملاحظاتك وتقدّم قراءتك وإعداداتك
-          على جهازك فقط، ولا تُرسل إلينا ولا إلى أي طرف ثالث أبداً.
-        </p>
-
-        <h2>الموقع</h2>
-        <p>
-          إذا سمحت بالوصول إلى موقعك، يستخدم أنيس موقع جهازك من أجل:
-        </p>
-        <ul>
-          <li>حساب مواقيت الصلاة بدقة لمنطقتك.</li>
-          <li>تحديد اتجاه القبلة.</li>
-          <li>جدولة تنبيهات الصلاة في وقتها.</li>
-        </ul>
-        <p>
-          تُحسب مواقيت الصلاة واتجاه القبلة على جهازك، ولا تُرسل إحداثياتك إلينا أبداً.
-          ولعرض اسم مدينتك، يستخدم التطبيق خدمة البحث عن الأماكن المدمجة في هاتفك
-          (خدمة Apple على iPhone، وخدمة Google على Android)، وهي ترسل الإحداثيات إلى
-          ذلك المزوّد وفق سياسة الخصوصية الخاصة به. لا تُخزَّن بيانات الموقع على أي خادم
-          نديره، ولا تُباع، ولا تُشارك مع المعلنين.
-        </p>
-
-        <h2>نص القرآن وصفحاته وتلاواته</h2>
-        <p>
-          نص القرآن مضمَّن في التطبيق. وعند تنزيل صفحات المصحف أو تشغيل تلاوة، يجلب
-          التطبيق الملفات من مصادر قرآنية عامة: Quran.com وQuran Foundation (عبر وسيط
-          صغير نشغّله على Cloudflare لا يضيف أي بيانات عنك)، وquran.app، وEveryAyah.com،
-          وQuranicAudio.com، وmp3quran.net. تتضمن هذه الطلبات معلومات تقنية معتادة (مثل
-          عنوان IP الخاص بك) هي جزء من أي طلب عبر الإنترنت، لكن أنيس لا يرفق بها أي
-          معرّفات شخصية.
-        </p>
-
-        <h2>التنبيهات</h2>
-        <p>
-          تُجدوَل تنبيهات مواقيت الصلاة وتذكيرات القراءة وتُعرض كلها على جهازك باستخدام
-          التنبيهات المحلية. لا يُرسل أي محتوى من التنبيهات إلى خادم بعيد أو منه.
-        </p>
-
-        <h2>الصور والخلفيات</h2>
-        <p>
-          على iPhone، إذا حفظت خلفية من أنيس، يطلب التطبيق إذناً بإضافة الصور، ولا
-          يستخدم هذا الإذن إلا لحفظ الصورة التي اخترتها في مكتبة صورك. لا يستطيع أنيس
-          رؤية صورك أو قراءتها أو رفعها. وعلى Android، يضبط أنيس الخلفية التي اخترتها
-          مباشرة، ولا يصل إلى صورك.
-        </p>
-
-        <h2>بلا تحليلات ولا إعلانات ولا تتبع</h2>
-        <p>
-          لا يتضمن أنيس أي أدوات (SDK) للتحليلات أو الإعلانات أو التتبع. لا نجمع
-          بياناتك الشخصية، ولا نبيعها، ولا نشاركها مع أطراف ثالثة.
-        </p>
-
-        <h2>خصوصية الأطفال</h2>
-        <p>
-          لا يجمع أنيس عن علم أي معلومات شخصية من الأطفال. التطبيق مناسب لجميع
-          الأعمار، ولا يحتوي على محتوى ينشئه المستخدمون ويُشارك مع الآخرين.
-        </p>
-
-        <h2>التغييرات على هذه السياسة</h2>
-        <p>
-          قد نحدّث سياسة الخصوصية هذه من وقت لآخر. وستُنشر أي تغييرات في هذه الصفحة
-          مع تاريخ المراجعة المحدَّث.
-        </p>
-
-        <h2>تواصل معنا</h2>
-        <p>
-          إذا كانت لديك أي أسئلة حول سياسة الخصوصية هذه، يُرجى التواصل معنا على
-          <a href="mailto:anees.muslim.app@gmail.com" dir="ltr">anees.muslim.app@gmail.com</a>.
-        </p>
+      <div class="more">
+        <span class="chip"><span data-ar>أربعة أصوات للأذان</span><span data-en>Four adhan voices</span></span>
+        <span class="chip"><span data-ar>أذان قصير أو كامل</span><span data-en>Short or full adhan</span></span>
+        <span class="chip"><span data-ar>التاريخ الهجري</span><span data-en>Hijri date</span></span>
+        <span class="chip"><span data-ar>متابعة الختمة</span><span data-en>Khatmah tracker</span></span>
+        <span class="chip"><span data-ar>هدف يومي للقراءة</span><span data-en>Daily reading goal</span></span>
+        <span class="chip"><span data-ar>بحث في القرآن بالعربية</span><span data-en>Arabic Quran search</span></span>
+        <span class="chip"><span data-ar>تشغيل جزء كامل</span><span data-en>Play a whole juz’</span></span>
+        <span class="chip"><span data-ar>عربي وإنجليزي</span><span data-en>Arabic and English</span></span>
       </div>
+    </div>
+  </section>
 
-    </article>
-  </div>
+
+  <section class="dark">
+    <div class="wrap">
+      <div class="eyebrow"><span data-ar>القرآن الكريم</span><span data-en>The Quran</span></div>
+      <h2><span data-ar>اقرأ واستمع في صفحة المصحف</span><span data-en>Read and listen on the mushaf page</span></h2>
+      <p class="lead"><span data-ar>تُظلَّل الآية مع التلاوة، وتنتقل الصفحة وحدها. واحفظ آياتك وظلّلها واكتب ملاحظاتك عليها.</span><span data-en>The verse lights up as it is recited and the page turns on its own. Save verses, highlight them and write your notes on them.</span></p>
+      <div class="screens dark-screens">
+        <figure><img data-ar src="shots/reader_player_ar.webp" alt="المصحف مع التلاوة" loading="lazy"><img data-en src="shots/reader_player_en.webp" alt="The mushaf with recitation" loading="lazy"><figcaption><span data-ar>التلاوة مع تظليل الآية</span><span data-en>Recitation, verse by verse</span></figcaption></figure>
+        <figure><img data-ar src="shots/reader_player_expanded_ar.webp" alt="خيارات المشغّل" loading="lazy"><img data-en src="shots/reader_player_expanded_en.webp" alt="Player options" loading="lazy"><figcaption><span data-ar>التكرار، والتوقف بعد، والقارئ</span><span data-en>Repeat, Stop After, reciter</span></figcaption></figure>
+        <figure><img data-ar src="shots/reader_tools_ar.webp" alt="تظليل الآيات" loading="lazy"><img data-en src="shots/reader_tools_en.webp" alt="Highlighted verses" loading="lazy"><figcaption><span data-ar>تظليل بأربعة ألوان</span><span data-en>Highlights in four colours</span></figcaption></figure>
+        <figure><img data-ar src="shots/reader_note_ar.webp" alt="ملاحظة على آية" loading="lazy"><img data-en src="shots/reader_note_en.webp" alt="A note on a verse" loading="lazy"><figcaption><span data-ar>ملاحظاتك على الآيات</span><span data-en>Your notes on verses</span></figcaption></figure>
+      </div>
+      <ul class="ticks inline-ticks">
+        <li><span data-ar>١٢ قارئاً، وتحميل التلاوة للاستماع دون إنترنت</span><span data-en>12 reciters, downloadable to listen offline</span></li>
+        <li><span data-ar>كرّر آية أو سورة أو جزءاً، أو توقّف بعد سورة أو جزء أو حزب</span><span data-en>Repeat a verse, surah or juz’, or stop after a surah, juz’ or hizb</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="eyebrow"><span data-ar>جديد في ٢٫٠</span><span data-en>New in 2.0</span></div>
+      <h2><span data-ar>خلفيات تذكّرك بالله</span><span data-en>Wallpapers that remind you of Allah</span></h2>
+      <p class="lead"><span data-ar>أربعة عشر تصميماً بألوان تختارها، لشاشة القفل والشاشة الرئيسية، تحفظها من التطبيق مباشرة.</span><span data-en>Fourteen designs in colours you pick, for the Lock Screen and Home Screen, saved straight from the app.</span></p>
+      <div class="strip">
+        <img src="img/wp-crescent_dawn.jpg" alt="" loading="lazy">
+        <img src="img/wp-mihrab_teal.jpg" alt="" loading="lazy">
+        <img src="img/wp-ruqaa_paper.jpg" alt="" loading="lazy">
+        <img src="img/wp-hamd_emerald.jpg" alt="" loading="lazy">
+        <img src="img/wp-lattice_plate.jpg" alt="" loading="lazy">
+        <img src="img/wp-takbir_copper.jpg" alt="" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <section class="dark">
+    <div class="wrap split flip">
+      <div>
+        <div class="eyebrow"><span data-ar>جديد في ٢٫٠</span><span data-en>New in 2.0</span></div>
+        <h2><span data-ar>شارك آية بصورة تليق بها</span><span data-en>Share a verse as a beautiful image</span></h2>
+        <p class="lead"><span data-ar>اضغط مطولاً على أي آية، واختر تصميماً ولوناً، ثم شاركها منشوراً أو حالة.</span><span data-en>Long-press any verse, pick a design and a colour, then share it as a post or a story.</span></p>
+        <ul class="ticks" style="--text2: rgba(255,255,255,.78)">
+          <li><span data-ar>خمسة تصاميم بخط المصحف</span><span data-en>Five designs in mushaf script</span></li>
+          <li><span data-ar>مقاس مربع للمنشورات، وطولي للحالات والقصص</span><span data-en>Square for posts, tall for stories and status</span></li>
+        </ul>
+      </div>
+      <div class="share" aria-hidden="true">
+        <img class="sq" src="img/share-night.jpg" alt="" loading="lazy">
+        <img class="st" src="img/share-story.jpg" alt="" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div>
+        <div>
+          <div class="eyebrow"><span data-ar>الودجات</span><span data-en>Widgets</span></div>
+          <h2><span data-ar>الصلاة القادمة على شاشتك</span><span data-en>The next prayer on your screen</span></h2>
+          <p class="lead"><span data-ar>دون أن تفتح التطبيق: الوقت المتبقي، وآية اليوم، وأذكارك.</span><span data-en>Without opening the app: the time left, the verse of the day and your azkar.</span></p>
+          <ul class="ticks">
+            <li><span data-ar>مواقيت الصلاة وآية اليوم والأذكار، بأحجام صغيرة ومتوسطة وكبيرة</span><span data-en>Prayer times, verse of the day and azkar, in small, medium and large</span></li>
+            <li><span data-ar>الصلاة القادمة وآية اليوم على شاشة القفل في iPhone</span><span data-en>The next prayer and the verse of the day on the iPhone Lock Screen</span></li>
+            <li><span data-ar>وعلى Apple Watch أيضاً</span><span data-en>And on Apple Watch too</span></li>
+          </ul>
+        </div>
+        <div class="wgrid">
+          <img data-ar class="w-large" src="img/w-prayer-large-ar.webp" alt="" loading="lazy"><img data-en class="w-large" src="img/w-prayer-large-en.webp" alt="" loading="lazy">
+          <img data-ar src="img/widget-verse-ar.webp" alt="" loading="lazy"><img data-en src="img/widget-verse-en.webp" alt="" loading="lazy">
+          <img data-ar src="img/widget-azkar-ar.webp" alt="" loading="lazy"><img data-en src="img/widget-azkar-en.webp" alt="" loading="lazy">
+          <img data-ar class="w-med" src="img/widget-prayer-ar.webp" alt="" loading="lazy"><img data-en class="w-med" src="img/widget-prayer-en.webp" alt="" loading="lazy">
+        </div>
+      </div>
+      <div class="wrow">
+        <div class="lockcard">
+          <h3><span data-ar>على شاشة القفل</span><span data-en>On the Lock Screen</span></h3>
+          <div class="lockshot"><img data-ar src="img/devices/lock-verse-ar.webp" alt="" loading="lazy"><img data-en src="img/devices/lock-verse-en.webp" alt="" loading="lazy"><img class="zoom" data-ar src="img/devices/lock-widgets-ar.webp" alt="" loading="lazy"><img class="zoom" data-en src="img/devices/lock-widgets-en.webp" alt="" loading="lazy"></div>
+        </div>
+        <div class="stylecard">
+          <h3><span data-ar>أربعة مظاهر، والودجات تتبعها</span><span data-en>Four themes, and the widgets follow</span></h3>
+          <p><span data-ar>اختر للتطبيق مظهراً فاتحاً أو داكناً، أو اجعله يتبع هاتفك. وعلى iPhone تتغير الودجات معه.</span><span data-en>Pick a light or dark look for the app, or let it follow your phone. On iPhone the widgets change with it.</span></p>
+          <div class="wstyles">
+          <figure><img data-ar src="img/w-small-teal-ar.webp" alt="" loading="lazy"><img data-en src="img/w-small-teal-en.webp" alt="" loading="lazy"><figcaption><span data-ar>الحجر الفيروزي</span><span data-en>Teal Stone</span></figcaption></figure>
+          <figure><img data-ar src="img/w-small-ink-ar.webp" alt="" loading="lazy"><img data-en src="img/w-small-ink-en.webp" alt="" loading="lazy"><figcaption><span data-ar>الإردواز</span><span data-en>Slate</span></figcaption></figure>
+          <figure><img data-ar src="img/w-small-midnight-ar.webp" alt="" loading="lazy"><img data-en src="img/w-small-midnight-en.webp" alt="" loading="lazy"><figcaption><span data-ar>منتصف الليل</span><span data-en>Midnight</span></figcaption></figure>
+          <figure><img data-ar src="img/w-small-dark-ar.webp" alt="" loading="lazy"><img data-en src="img/w-small-dark-en.webp" alt="" loading="lazy"><figcaption><span data-ar>الأسود الحالك</span><span data-en>True Black</span></figcaption></figure>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dark" id="devices">
+    <div class="wrap">
+      <div class="eyebrow"><span data-ar>الأجهزة المدعومة</span><span data-en>Supported devices</span></div>
+      <h2><span data-ar>على معصمك، وفي سيارتك</span><span data-en>On your wrist and in your car</span></h2>
+      <p class="lead"><span data-ar>تطبيق واحد على هاتفك، وعلى ساعتك، وفي سيارتك.</span><span data-en>One app on your phone, on your watch and in your car.</span></p>
+      <div class="dgrid">
+        <div class="dcard">
+          <div class="stage" aria-hidden="true"><div class="aw"><span class="crown"></span><img data-ar src="img/devices/aw-prayer-ar.webp" alt="" loading="lazy"><img data-en src="img/devices/aw-prayer-en.webp" alt="" loading="lazy"></div></div>
+          <h3>Apple Watch</h3>
+          <p><span data-ar>الصلاة القادمة مع العدّ التنازلي، ومواقيت اليوم، وبوصلة القبلة. وأضف الصلاة القادمة إلى واجهة ساعتك.</span><span data-en>The next prayer with its countdown, today's times and a Qibla compass. Add the next prayer to your watch face too.</span></p>
+          <p><span data-ar>تعمل مع هاتفك iPhone.</span><span data-en>Works with your iPhone.</span></p>
+        </div>
+        <div class="dcard">
+          <div class="stage"><div class="cpx" aria-hidden="true"><div class="cp"><div class="cs s1"><div class="dock"><span>9:41</span><i class="me"></i><i></i><i></i><i></i></div><div class="main"><div class="list"><div class="sh"><span data-ar>الموقع</span><span data-en>Location</span><small><span data-ar>القاهرة</span><span data-en>Cairo</span></small></div><div class="row"><svg><use href="#cp-sun"/></svg><div><b><span data-ar>التالي: العصر</span><span data-en>Next: Asr</span></b><small><span data-ar>٢:٤١ م · بعد 1 س 11 د</span><span data-en>2:41 PM · in 1h 11m</span></small><div class="bar"><i></i></div></div></div><div class="sh" style="margin-top:6px"><span data-ar>اليوم</span><span data-en>Today</span></div><div class="row"><svg><use href="#cp-rise"/></svg><div><b><span data-ar>الفجر</span><span data-en>Fajr</span></b><small><span data-ar>٥:١٣ ص</span><span data-en>5:13 AM</span></small></div></div><div class="row"><svg><use href="#cp-sun"/></svg><div><b><span data-ar>الظهر</span><span data-en>Dhuhr</span></b><small><span data-ar>١١:٥٣ ص</span><span data-en>11:53 AM</span></small></div></div><div class="row"><svg><use href="#cp-sun"/></svg><div><b><span data-ar>العصر •</span><span data-en>Asr •</span></b><small><span data-ar>٢:٤١ م</span><span data-en>2:41 PM</span></small></div></div></div><div class="tabs"><span class="on"><svg><use href="#cp-moon"/></svg><span data-ar>الصلاة</span><span data-en>Prayer</span></span><span><svg><use href="#cp-book"/></svg><span data-ar>القرآن</span><span data-en>Quran</span></span></div></div></div><div class="cs s2"><div class="dock"><span>9:41</span><i class="me"></i><i></i><i></i><i></i></div><div class="main"><div class="list"><div class="row"><svg><use href="#cp-wave"/></svg><div><b><span data-ar>قيد التشغيل: الكهف</span><span data-en>Currently Playing: Al-Kahf</span></b><small><span data-ar>عبد الباسط عبد الصمد</span><span data-en>Abdul Basit Abdul Samad</span></small></div><i class="eq"><i></i><i></i><i></i></i></div><div class="row"><svg><use href="#cp-mic"/></svg><div><b><span data-ar>القارئ</span><span data-en>Reciter</span></b><small><span data-ar>عبد الباسط عبد الصمد</span><span data-en>Abdul Basit Abdul Samad</span></small></div><i class="chev"></i></div><div class="row"><span></span><div><b><span data-ar>السور <bdi dir="ltr">1-12</bdi></span><span data-en>Surahs 1-12</span></b><small><span data-ar>الفاتحة - يوسف</span><span data-en>Al-Fatihah - Yusuf</span></small></div><i class="chev"></i></div><div class="row"><span></span><div><b><span data-ar>السور <bdi dir="ltr">13-24</bdi></span><span data-en>Surahs 13-24</span></b><small><span data-ar>الرعد - النور</span><span data-en>Ar-Ra'd - An-Nur</span></small></div><i class="eq"><i></i><i></i><i></i></i><i class="chev"></i></div></div><div class="tabs"><span><svg><use href="#cp-moon"/></svg><span data-ar>الصلاة</span><span data-en>Prayer</span></span><span class="on"><svg><use href="#cp-book"/></svg><span data-ar>القرآن</span><span data-en>Quran</span></span></div></div></div><div class="cs s3"><div class="dock"><span>9:41</span><i class="me"></i><i></i><i></i><i></i></div><div class="main"><div class="np"><div class="art"><i class="f1"></i><i class="f2"></i><span class="lbl">سورة</span><span class="nm">الكهف</span><i class="rule"></i><span class="ap">أنيس</span></div><div class="npr"><b><span data-ar>الكهف - آية ١٠</span><span data-en>Al-Kahf - Verse 10</span></b><span><span data-ar>عبد الباسط عبد الصمد</span><span data-en>Abdul Basit Abdul Samad</span></span><small>القرآن الكريم</small><div class="prog"><i></i></div><div class="times"><span>1:42</span><span>-4:18</span></div><div class="ctl"><svg><use href="#cp-prev"/></svg><svg class="big"><use href="#cp-pause"/></svg><svg><use href="#cp-next"/></svg></div><div class="rep"><svg><use href="#cp-repeat"/></svg></div></div></div></div></div></div><div class="cpcap"><span class="c1"><span data-ar>الصلاة</span><span data-en>Prayer</span></span><span class="c2"><span data-ar>القرآن</span><span data-en>Quran</span></span><span class="c3"><span data-ar>قيد التشغيل</span><span data-en>Now Playing</span></span></div></div></div>
+          <h3>CarPlay</h3>
+          <p><span data-ar>الصلاة القادمة ومواقيت اليوم على شاشة السيارة، والأذان في وقته. واستمع إلى القرآن سورةً سورة بالقارئ الذي تحبه.</span><span data-en>The next prayer and today's times on the car screen, with the adhan on time. Listen to the Quran surah by surah, with the reciter you like.</span></p>
+          <p><span data-ar>عبر هاتفك iPhone.</span><span data-en>Through your iPhone.</span></p>
+        </div>
+        <div class="dcard">
+          <div class="stage" aria-hidden="true"><div class="wpair"><div class="wo"><img data-ar src="img/devices/wo-face-ar.webp" alt="" loading="lazy"><img data-en src="img/devices/wo-face-en.webp" alt="" loading="lazy"></div><div class="wo sm"><img data-ar src="img/devices/wo-qibla-ar.webp" alt="" loading="lazy"><img data-en src="img/devices/wo-qibla-en.webp" alt="" loading="lazy"></div></div></div>
+          <h3>Wear OS <em class="soon" data-play-soon><span data-ar>قريباً</span><span data-en>Soon</span></em></h3>
+          <p><span data-ar>مواقيت الصلاة، وبوصلة القبلة، وبطاقة Tile، والصلاة القادمة على واجهة الساعة. تُحسب المواقيت على الساعة نفسها، فيعمل حتى بعيداً عن هاتفك.</span><span data-en>Prayer times, a Qibla compass, a Tile and the next prayer on your watch face. The watch works out the times itself, so it keeps going away from your phone.</span></p>
+          <p><span data-ar>Samsung Galaxy Watch4 وأحدث، وPixel Watch، وساعات Wear OS 3 وأحدث.</span><span data-en>Samsung Galaxy Watch4 and newer, Pixel Watch, and other Wear OS 3+ watches.</span></p>
+        </div>
+      </div>
+      <div class="dsmall">
+        <div><svg><use href="#d-iphone"/></svg><b>iPhone</b><span><span data-ar>التطبيق كاملاً، مع ودجات الشاشة الرئيسية وشاشة القفل.</span><span data-en>The full app, with Home Screen and Lock Screen widgets.</span></span></div>
+        <div><svg><use href="#d-ipad"/></svg><b>iPad</b><span><span data-ar>التطبيق كاملاً على شاشة أكبر.</span><span data-en>The full app on a bigger screen.</span></span></div>
+        <div><svg><use href="#d-android"/></svg><b>Android <em class="soon" data-play-soon><span data-ar>قريباً</span><span data-en>Soon</span></em></b><span><span data-ar>التطبيق كاملاً، مع ودجات الشاشة الرئيسية.</span><span data-en>The full app, with Home Screen widgets.</span></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split flip">
+      <div>
+        <div class="eyebrow"><span data-ar>متابعة الصلوات</span><span data-en>Prayer tracker</span></div>
+        <h2><span data-ar>حافظ على صلواتك يوماً بيوم</span><span data-en>Keep your prayers, day by day</span></h2>
+        <p class="lead"><span data-ar>سجّل كل صلاة بعد أدائها، وانظر إلى شهرك وسلسلة أيامك في نظرة واحدة.</span><span data-en>Log each prayer once you've prayed it, and see your month and your streak at a glance.</span></p>
+        <ul class="ticks">
+          <li><span data-ar>في وقتها، أو في جماعة، أو متأخرة، أو قضاء</span><span data-en>On time, in congregation, late or made up</span></li>
+          <li><span data-ar>تذكير لطيف، وزر «صلّيت» في الإشعار نفسه</span><span data-en>A gentle reminder, with a “Prayed” button right in the notification</span></li>
+        </ul>
+      </div>
+      <div class="solo"><img data-ar src="shots/tracker_ar.webp" alt="متابعة الصلوات" loading="lazy"><img data-en src="shots/tracker_en.webp" alt="Prayer tracker" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section class="dark">
+    <div class="wrap">
+      <div class="eyebrow"><span data-ar>وعدنا لك</span><span data-en>Our promise</span></div>
+      <h2><span data-ar>هادئ، وخاص، ويعمل دون إنترنت</span><span data-en>Calm, private, and works offline</span></h2>
+      <div class="promise">
+        <div><b><span data-ar>بلا حساب</span><span data-en>No account</span></b><span><span data-ar>لا تسجيل ولا كلمة مرور. بياناتك تبقى على جهازك.</span><span data-en>No sign-up, no password. Your data stays on your phone.</span></span></div>
+        <div><b><span data-ar>بلا إعلانات</span><span data-en>No ads</span></b><span><span data-ar>لا شيء يقطع صلاتك أو قراءتك.</span><span data-en>Nothing between you and your prayer or reading.</span></span></div>
+        <div><b><span data-ar>دون إنترنت</span><span data-en>Offline</span></b><span><span data-ar>المواقيت ونص القرآن يعملان دون اتصال.</span><span data-en>Prayer times and the Quran text work without a connection.</span></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta light">
+    <div class="wrap">
+      <img class="big" src="img/icon-teal.png" alt="">
+      <h2><span data-ar>حمّل أنيس المسلم مجاناً</span><span data-en>Get Anees, free</span></h2>
+      <p class="lead" style="margin-inline: auto"><span data-ar>رفيقك اليومي للصلاة والقرآن.</span><span data-en>Your daily companion for prayer and Quran.</span></p>
+      <div class="stores" data-stores></div>
+      <p class="note" data-play-note>
+        <span data-ar>متاح الآن على iPhone وiPad، وقريباً على Android.</span>
+        <span data-en>Out now on iPhone and iPad, coming soon to Android.</span>
+      </p>
+    </div>
+  </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <span><span data-en>Anees © 2026</span><span data-ar>أنيس المسلم © ٢٠٢٦</span></span>
+    <span><span data-ar>أنيس المسلم © ٢٠٢٦</span><span data-en>Anees © 2026</span></span>
     <div class="social">
       <a href="https://instagram.com/anees_muslim_app" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg></a>
       <a href="https://x.com/anees_muslim" target="_blank" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
@@ -285,26 +594,87 @@
       <a href="https://whatsapp.com/channel/0029VbDWLdHEwEjymytTR221" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88a9.82 9.82 0 0 1 6.99 2.9 9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41"/></svg></a>
     </div>
     <nav>
-      <a href="app/" data-landing><span data-en>Get the app</span><span data-ar>حمّل التطبيق</span></a>
+      <a href="privacy/?lang=ar" data-privacy><span data-ar>سياسة الخصوصية</span><span data-en>Privacy policy</span></a>
       <a class="mail" href="mailto:anees.muslim.app@gmail.com" title="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg><span dir="ltr">anees.muslim.app@gmail.com</span></a>
     </nav>
   </div>
 </footer>
 
+<template id="store-buttons">
+  <a class="store" data-store="ios" href="#">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-2.99-.79-1.54.02-2.96.9-3.75 2.27-1.6 2.78-.41 6.89 1.15 9.14.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.12 2.77-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.39-.92-2.41-3.66zM14.1 5.86c.63-.77 1.06-1.83.94-2.89-.91.04-2.01.61-2.66 1.37-.58.67-1.09 1.76-.95 2.8 1.01.08 2.04-.51 2.67-1.28z"/></svg>
+    <span><small><span data-ar>حمّله من</span><span data-en>Download on the</span></small><strong>App Store</strong></span>
+  </a>
+  <a class="store" data-store="android" href="#">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34A853" d="M3.6 2.3c-.2.2-.3.6-.3 1v17.4c0 .4.1.8.3 1l.1.1 9.7-9.7v-.2L3.7 2.2z"/><path fill="#FBBC04" d="M16.6 15.3l-3.2-3.2v-.2l3.2-3.2.1.1 3.8 2.2c1.1.6 1.1 1.6 0 2.2l-3.8 2.2z"/><path fill="#EA4335" d="M16.7 15.2L13.4 12l-9.8 9.7c.4.4 1 .4 1.7.1l11.4-6.6"/><path fill="#4285F4" d="M16.7 8.8L5.3 2.2c-.7-.4-1.3-.3-1.7.1l9.8 9.7z"/></svg>
+    <span><small><span data-ar>حمّله من</span><span data-en>Get it on</span></small><strong>Google Play</strong></span>
+    <em class="tag" hidden><span data-ar>قريباً</span><span data-en>Soon</span></em>
+  </a>
+</template>
+
 <script>
-  // English first; ?lang=ar or the button switches to Arabic. Links to the landing page keep the language.
+  var CONFIG = {
+    // The live App Store listing (bundle app.anees.ios), checked against Apple's lookup API on 12 Dec 2026.
+    APP_STORE_ID: "6774663466",
+    // The provider token (pt) from App Store Connect's campaign link generator. Without it, Apple
+    // drops the ct campaign, so installs per channel only show once this is filled in.
+    APP_STORE_PROVIDER_TOKEN: "",
+    PLAY_PACKAGE: "com.anees.app",
+    // false until the Play listing is public (production, expected late December 2026). While false
+    // the Play button says "Soon" and links nowhere, because the listing returns a 404.
+    PLAY_LIVE: false
+  };
+
+  // ?c=wa, ?c=mosque, ?c=creator-name ... becomes the App Store campaign (ct) and the Play
+  // utm_source, so installs per channel show in App Store Connect and Play Console.
+  // Nothing is stored or sent anywhere by this page.
+  var params = new URLSearchParams(location.search);
+  var channel = (params.get("c") || "direct").replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 40) || "direct";
+
+  var iosQuery = "?mt=8&ct=" + encodeURIComponent(channel);
+  if (CONFIG.APP_STORE_PROVIDER_TOKEN) iosQuery += "&pt=" + encodeURIComponent(CONFIG.APP_STORE_PROVIDER_TOKEN);
+  var iosUrl = "https://apps.apple.com/app/id" + CONFIG.APP_STORE_ID + iosQuery;
+  var referrer = "utm_source=" + channel + "&utm_medium=landing&utm_campaign=ramadan-2027";
+  var playUrl = "https://play.google.com/store/apps/details?id=" + CONFIG.PLAY_PACKAGE + "&referrer=" + encodeURIComponent(referrer);
+
+  var ua = navigator.userAgent;
+  var isAndroid = /Android/.test(ua);
+
+  var tpl = document.getElementById("store-buttons");
+  document.querySelectorAll("[data-stores]").forEach(function (box) {
+    box.appendChild(tpl.content.cloneNode(true));
+    var ios = box.querySelector('[data-store="ios"]');
+    var android = box.querySelector('[data-store="android"]');
+    ios.href = iosUrl;
+    if (CONFIG.PLAY_LIVE) {
+      android.href = playUrl;
+    } else {
+      android.classList.add("soon");
+      android.removeAttribute("href");
+      android.setAttribute("aria-disabled", "true");
+      android.querySelector(".tag").hidden = false;
+    }
+    // The visitor's own store comes first; both stay visible.
+    if (isAndroid && CONFIG.PLAY_LIVE) android.classList.add("mine");
+  });
+  if (CONFIG.PLAY_LIVE) {
+    document.querySelectorAll("[data-play-note], [data-play-soon]").forEach(function (n) { n.hidden = true; });
+    document.querySelectorAll("[data-play-soon-item]").forEach(function (n) { n.classList.remove("soon-dev"); });
+  }
+
+  // Arabic first; ?lang=en or the button switches to English.
   var html = document.documentElement, btn = document.getElementById("lang");
-  var titles = { en: "Privacy Policy - ANEES", ar: "سياسة الخصوصية - أنيس" };
+  var titles = { ar: "أنيس المسلم: الصلاة والقرآن", en: "Anees: your daily companion for prayer and Quran" };
   function setLang(l) {
     html.lang = l; html.dir = l === "ar" ? "rtl" : "ltr";
     btn.textContent = l === "ar" ? "English" : "العربية";
     btn.lang = l === "ar" ? "en" : "ar";
     document.title = titles[l];
-    // The landing page is Arabic first and takes ?lang=en.
-    document.querySelectorAll("[data-landing]").forEach(function (a) { a.href = l === "en" ? "app/?lang=en" : "app/"; });
+    // The privacy policy is English first and takes ?lang=ar.
+    document.querySelectorAll("[data-privacy]").forEach(function (a) { a.href = l === "ar" ? "privacy/?lang=ar" : "privacy/"; });
   }
   btn.addEventListener("click", function () { setLang(html.lang === "ar" ? "en" : "ar"); });
-  setLang(new URLSearchParams(location.search).get("lang") === "ar" ? "ar" : "en");
+  if (params.get("lang") === "en") setLang("en");
 </script>
 </body>
 </html>
