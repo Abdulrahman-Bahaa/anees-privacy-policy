@@ -94,7 +94,7 @@
     </nav>
     <span class="eyebrow"><i></i><span data-en>No account · No ads</span><span data-ar>بلا حساب · بلا إعلانات</span></span>
     <h1><span data-en>Privacy Policy for ANEES</span><span data-ar>سياسة الخصوصية لتطبيق أنيس</span></h1>
-    <p class="updated"><span data-en>Last updated: December 13, 2026</span><span data-ar>آخر تحديث: ١٣ ديسمبر ٢٠٢٦</span></p>
+    <p class="updated"><span data-en>Last updated: December 16, 2026</span><span data-ar>آخر تحديث: ١٦ ديسمبر ٢٠٢٦</span></p>
   </div>
 </header>
 
@@ -164,10 +164,18 @@
           your photos.
         </p>
 
-        <h2>No Analytics, Advertising, or Tracking</h2>
+        <h2>No Analytics, Advertising, or Tracking in the App</h2>
         <p>
           ANEES does not include any analytics, advertising, or tracking SDKs. We
           do not collect, sell, or share your personal data with third parties.
+        </p>
+
+        <h2>This Website</h2>
+        <p>
+          This website (aneesmuslim.com) counts visits with Cloudflare Web Analytics,
+          which does not use cookies and does not track individual visitors. It shows us totals such
+          as page views, the referring site and the country. The app itself is not
+          affected and collects nothing new.
         </p>
 
         <h2>Children's Privacy</h2>
@@ -246,10 +254,18 @@
           مباشرة، ولا يصل إلى صورك.
         </p>
 
-        <h2>بلا تحليلات ولا إعلانات ولا تتبع</h2>
+        <h2>بلا تحليلات ولا إعلانات ولا تتبع في التطبيق</h2>
         <p>
           لا يتضمن أنيس أي أدوات (SDK) للتحليلات أو الإعلانات أو التتبع. لا نجمع
           بياناتك الشخصية، ولا نبيعها، ولا نشاركها مع أطراف ثالثة.
+        </p>
+
+        <h2>هذا الموقع</h2>
+        <p>
+          يَعُدّ هذا الموقع (aneesmuslim.com) الزيارات باستخدام Cloudflare Web Analytics،
+          وهي لا تستخدم ملفات تعريف الارتباط (الكوكيز) ولا تتعقّب الزوار أفرادًا. تُظهر لنا
+          أرقامًا إجمالية مثل عدد مشاهدات الصفحات، والموقع الذي جاء منه الزائر، والدولة.
+          ولا يتأثر التطبيق نفسه بذلك، ولا يجمع أي شيء جديد.
         </p>
 
         <h2>خصوصية الأطفال</h2>
@@ -306,5 +322,7 @@
   btn.addEventListener("click", function () { setLang(html.lang === "ar" ? "en" : "ar"); });
   setLang(new URLSearchParams(location.search).get("lang") === "ar" ? "ar" : "en");
 </script>
+<!-- Cloudflare Web Analytics: counts visits without cookies (see /privacy/, "This Website"). -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "61e43568f76946288f43318c67207cae"}'></script>
 </body>
 </html>
