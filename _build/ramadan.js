@@ -165,8 +165,11 @@ const page = (a) => `<!DOCTYPE html>
   </table>
   <button class="more" id="more" type="button">${both("عرض الثلاثين يومًا ▾", "Show all 30 days ▾")}</button>
   <section class="app">
-    <h2>${both("الإمساكية في جيبك مع أنيس", "Keep the timetable in your pocket")}</h2>
-    <p>${both("مواقيت الصلاة والأذان، القرآن كاملًا، الأذكار، وعدّاد الإفطار والسحور.", "Prayer times with adhan, the full Quran, azkar, and an iftar and suhoor countdown.")}</p>
+    <!-- Until 2.4 is in the stores the app has no imsakeya or iftar countdown, so this block does not
+         promise them. With 2.4: "الإمساكية في جيبك مع أنيس" / "Keep the timetable in your pocket",
+         and add the iftar and suhoor countdown to the line below. -->
+    <h2>${both("أنيس: صلاتك وقرآنك في جيبك", "Anees: prayer and Quran in your pocket")}</h2>
+    <p>${both("مواقيت الصلاة والأذان، المصحف كاملًا بالتلاوة، القبلة، والأذكار.", "Prayer times with adhan, the full Quran with recitation, qibla and azkar.")}</p>
     <div class="chips">${[["مجاني", "Free"], ["بلا إعلانات", "No ads"], ["بلا حساب", "No account"]].map((c) => `<span>${both(c[0], c[1])}</span>`).join("")}</div>
     <div class="stores">
       <a id="ios" href="https://apps.apple.com/app/id6774663466?mt=8&ct=imsakeya-${CITY.slug}">App Store</a>
