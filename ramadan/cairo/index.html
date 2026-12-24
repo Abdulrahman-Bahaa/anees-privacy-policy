@@ -23,7 +23,7 @@
   @font-face { font-family: "Aref Ruqaa"; src: url(../../fonts/aref-ruqaa-bold.woff2) format("woff2"); font-weight: 700; font-display: swap; }
   @font-face { font-family: "Fraunces"; src: url(../../fonts/fraunces-semibold.woff2) format("woff2"); font-weight: 600; font-display: swap; }
   :root {
-    --ink900: #072C33; --ink800: #0B3A42; --teal: #0E5560; --copper: #C95E20; --copper-soft: #EFA779; --copper-text: #9C4614;
+    --ink900: #072C33; --ink800: #0B3A42; --teal: #0E5560; --copper: #B5521A; --copper-soft: #EFA779; --copper-text: #9C4614;
     --stone: #E2DED3; --surface: #F3F1EB; --line: #D2CDBF; --text1: #122629; --text2: #4A5A5C;
     --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "Geeza Pro", Tahoma, Roboto, Arial, sans-serif;
     --display: "Aref Ruqaa", "Geeza Pro", serif;
@@ -39,11 +39,11 @@
   .wrap { width: 100%; max-width: 560px; margin: 0 auto; padding: 0 16px; }
   header { background: var(--ink900); color: #fff; padding-bottom: 22px; }
   nav { display: flex; align-items: center; justify-content: space-between; padding-top: 16px; }
-  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; min-height: 44px; }
   .brand img { width: 32px; height: 32px; border-radius: 9px; }
   .brand b { font-family: var(--display); font-weight: 700; font-size: 24px; line-height: 1.2; }
-  .lang { background: none; border: 1px solid rgba(255,255,255,.35); color: #fff; border-radius: 999px; padding: 4px 14px;
-    font: inherit; font-size: 14px; cursor: pointer; }
+  .lang { background: none; border: 1px solid rgba(255,255,255,.35); color: #fff; border-radius: 999px; padding: 4px 16px;
+    min-height: 44px; font: inherit; font-size: 14px; cursor: pointer; }
   h1 { font-family: var(--display); font-weight: 700; font-size: clamp(30px, 8.6vw, 40px); line-height: 1.3; margin: 18px 0 0; }
   html[lang="en"] h1 { font-weight: 600; font-size: clamp(28px, 7.8vw, 36px); line-height: 1.15; letter-spacing: -.3px; }
   .sub { margin: 6px 0 0; color: var(--copper-soft); }
@@ -53,10 +53,7 @@
   .today b { display: block; font-size: 32px; line-height: 1.25; font-variant-numeric: tabular-nums; direction: ltr; text-align: start; }
   html[dir="rtl"] .today b { text-align: right; }
   main { padding: 14px 0 6px; }
-  .city { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--surface);
-    border: 1px solid var(--line); border-radius: 12px; padding: 4px 14px; color: var(--text2); }
-  .city select { font: inherit; font-weight: 700; color: var(--text1); background: none; border: 0; padding: 8px 0; min-height: 44px; }
-  .btns { display: grid; gap: 9px; margin: 12px 0; }
+  .btns { display: grid; gap: 9px; margin: 2px 0 12px; }
   .btn { display: block; border-radius: 999px; padding: 13px 16px; text-align: center; font-weight: 700; text-decoration: none; }
   .b1 { background: var(--copper); color: #fff; }
   .b2 { background: var(--surface); border: 1.5px solid var(--ink900); color: var(--ink900); }
@@ -75,7 +72,7 @@
   tr.now td:first-child { box-shadow: inset 4px 0 0 var(--copper); }
   html[dir="rtl"] tr.now td:first-child { box-shadow: inset -4px 0 0 var(--copper); }
   .more { display: block; width: 100%; background: none; border: 0; font: inherit; font-weight: 700; color: var(--teal);
-    padding: 12px 12px 0; cursor: pointer; }
+    padding: 12px 12px 0; min-height: 44px; cursor: pointer; }
   .app { background: var(--ink900); color: #fff; border-radius: 18px; padding: 18px; margin-top: 14px; }
   .app h2 { margin: 0; font-family: var(--display); font-weight: 700; font-size: 25px; line-height: 1.35; }
   html[lang="en"] .app h2 { font-weight: 600; font-size: 22px; line-height: 1.2; }
@@ -88,6 +85,16 @@
   .stores small { display: block; font-weight: 400; font-size: 11.5px; color: var(--text2); }
   .note { font-size: 13px; color: var(--text2); margin: 14px 2px 26px; }
   .note a { color: var(--teal); }
+  /* Small phones (iPhone SE, 320 wide): eight columns need smaller text. */
+  @media (max-width: 359px) {
+    .wrap { padding: 0 10px; }
+    table { font-size: 12.5px; }
+    th, html[lang="en"] th { font-size: 10.5px; }
+    html[lang="en"] td:nth-child(2) { font-size: 11px; }
+    .today div { padding: 10px; }
+    .today small { font-size: 12px; }
+    .today b { font-size: 28px; }
+  }
   :focus-visible { outline: 3px solid var(--copper-soft); outline-offset: 2px; }
 </style>
 </head>
@@ -105,8 +112,6 @@
   </div>
 </div></header>
 <main><div class="wrap">
-  <label class="city"><span><span data-ar>غيّر المدينة</span><span data-en>Change city</span></span>
-    <select id="city" aria-label="City"><option data-c="القاهرة|Cairo" selected>القاهرة</option><option data-c="مدن أخرى قريبًا|More cities soon" disabled>مدن أخرى قريبًا</option></select></label>
   <div class="btns">
     <a class="btn b1" id="dl" href="imsakeya-ar.jpg" download="imsakeya-cairo-ar.jpg"><span data-ar>حمّل الإمساكية صورة</span><span data-en>Download the timetable as an image</span></a>
     <a class="btn b2" id="wa" href="#" target="_blank" rel="noopener"><span data-ar>شاركها على واتساب</span><span data-en>Share on WhatsApp</span></a>
@@ -190,7 +195,6 @@
     btn.lang = l === "ar" ? "en" : "ar";
     document.title = TITLE[l];
     document.querySelectorAll("[data-when]").forEach(function (n) { n.textContent = when(l); });
-    document.querySelectorAll("#city option").forEach(function (o) { o.textContent = o.getAttribute("data-c").split("|")[l === "ar" ? 0 : 1]; });
     var dl = document.getElementById("dl");
     dl.href = IMG[l]; dl.download = "imsakeya-" + SLUG + "-" + l + ".jpg";
     var link = URL0 + (l === "en" ? "?lang=en" : "");
