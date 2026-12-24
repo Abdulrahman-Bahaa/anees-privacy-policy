@@ -4,8 +4,9 @@
 //   npm i --no-save adhan && node _build/ramadan.js            writes ramadan/cairo/index.html
 //   node _build/ramadan.js --inline out.html                   also writes one self-contained file (a preview)
 //
-// The times come from the adhan library with the city's method, the same library family the app
-// uses. Before a page goes live, compare its 30 rows with the app's imsakeya page for that city.
+// The times come from the adhan library set up like the app (see `params` below). For Cairo all 180
+// values equal the app's own (adhan for Dart 2.0.0+1, run on 24 Dec 2026). Check each new city the
+// same way before its page goes live.
 // The first day is the calculated one (Umm al-Qura); change START on the night it is announced.
 process.env.TZ = "UTC";
 const fs = require("fs"), path = require("path");
@@ -22,8 +23,12 @@ const fmt = (d) => { const y = new Date(Math.round((+d + CITY.utc * 36e5) / 6e4)
   return ((y.getUTCHours() + 11) % 12 + 1) + ":" + String(y.getUTCMinutes()).padStart(2, "0"); };
 const days = [...Array(DAYS)].map((_, i) => {
   const d = new Date(Date.parse(START) + i * 864e5);
+  // Like the app (PrayerService._adhanParams): the method's angles with none of the library's
+  // built-in extra minutes (it adds 1 to Dhuhr), Shafi Asr, rounded to the nearest minute.
+  const params = CITY.method();
+  params.methodAdjustments = { fajr: 0, sunrise: 0, dhuhr: 0, asr: 0, maghrib: 0, isha: 0 };
   const t = new adhan.PrayerTimes(new adhan.Coordinates(CITY.lat, CITY.lon),
-    new Date(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()), CITY.method());
+    new Date(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()), params);
   return { n: i + 1, iso: d.toISOString().slice(0, 10), dm: d.getUTCDate() + "/" + (d.getUTCMonth() + 1), dmEn: d.getUTCDate() + " " + ["Jan", "Feb", "Mar"][d.getUTCMonth()], t: KEYS.map((k) => fmt(t[k])) };
 });
 
@@ -224,7 +229,8 @@ fs.writeFileSync(path.join(out, "index.html"), page({
   home: "/", site: "/", imgAr: "imsakeya-ar.jpg", imgEn: "imsakeya-en.jpg",
   beacon: `<!-- Cloudflare Web Analytics: no cookies, nothing stored on the device. -->\n<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "61e43568f76946288f43318c67207cae"}'></script>`,
 }));
-console.log("wrote", path.join(out, "index.html"), days[0].t.join(" "), "|", days[DAYS - 1].iso, days[DAYS - 1].t.join(" "));
+console.log("wrote", path.join(out, "index.html"));
+if (process.argv.includes("--print")) days.forEach((d) => console.log(d.iso, d.t.join(" ")));
 
 const i = process.argv.indexOf("--inline");
 if (i > 0) {
